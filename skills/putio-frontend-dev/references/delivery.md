@@ -9,7 +9,9 @@ Workflow detail lives in the put.io Notion:
 - [Release workflow mechanics](https://app.notion.com/p/3fdd546ba2f58124966ce3993500204e):
   workflow YAML
 - [Repo secrets setup](https://app.notion.com/p/3fdd546ba2f5813d8a36fd219d145900):
-  repo secrets setup shape
+  per-repo environment and local secret layout
+- [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228):
+  vault layout and test accounts
 
 Each repo's workflows and release config own its targets, triggers, and gates.
 
@@ -19,14 +21,17 @@ Each repo's workflows and release config own its targets, triggers, and gates.
    repo-local `verify` from thin workflow YAML; keep an existing multi-lane
    task graph's lanes.
 2. End `verify` with the shared `actions/links` and `actions/scan` steps from
-   [putdotio/.github](https://github.com/putdotio/.github), pinned to a tagged
-   commit; its README owns the calling contract.
+   [putdotio/.github](https://github.com/putdotio/.github), pinned to a full
+   commit SHA with a version comment; its README owns the calling contract.
 3. Get `verify` passing locally before touching publish or deploy automation.
 
 ## Release
 
+- pnpm's `minimumReleaseAge` gate exempts trusted publishers by name under
+  `minimumReleaseAgeExclude`: `@putdotio/*` and official vendor packages such
+  as `@effect/tsgo`. Never pin a version there.
 - npm packages release through the shared `frontend-release-npm` workflow
-  with OIDC, not a long-lived `NPM_TOKEN`.
+  with OIDC.
 - Secret-bearing jobs run on trusted refs, install fresh without caches, and
   pin actions to full SHAs with an exact version comment.
 - Release writes use a `putio-ci` App token in the `release` Environment;
@@ -39,10 +44,11 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 
 - Default `verify` runs without secrets; secret-dependent flows get their own
   target (`live-test`, `deploy`, `release`).
-- Local secrets come from a SOPS ciphertext input through a repo-owned
-  `secrets-setup` that validates and writes a gitignored `0600` `.env.local`,
-  plus `secrets-clean`. It fails closed, with no password-manager fallback or
-  interactive login, and stays out of install hooks. `.gitignore` keeps
+- Keep public repos free of SOPS setup scripts and internal vault wiring;
+  inject maintainer secrets from the frontend vault through
+  `sops exec-env --same-process <payload> '<command>'`. Only write a gitignored
+  `0600` `.env.local` when a tool or runtime cannot read process environment
+  variables, and remove it before removing a worktree. `.gitignore` keeps
   `!.env.example` tracked.
 - Exceptions keep their own setup: native Xcode builds, repos that
   hold signing material, and repos whose `.env.example` carries plain device or

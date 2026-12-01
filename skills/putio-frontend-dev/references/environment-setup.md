@@ -11,9 +11,9 @@ mise use -g gh jq age sops github:putdotio/putio-cli
 ```
 
 - `gh`: signed in with the put.io GitHub account, which also uploads PR media
-- `age` and `sops`: decrypt the local secrets vault, see
+- `age` and `sops`: decrypt the local secrets vault; see
   [delivery](./delivery.md#secrets)
-- `putio`: the put.io CLI test harnesses use, see
+- `putio`: the put.io CLI test harnesses use; see
   [CLI harness](./cli-harness.md)
 
 ## Repositories
@@ -50,5 +50,4 @@ jq -r '.[][] | .path' "$registry" \
 ```
 
 The machine is ready when the check prints no `missing` lines and
-`gh auth status` shows the put.io account. The vault repository checks secrets
-separately.
+`gh auth status` shows the put.io account.

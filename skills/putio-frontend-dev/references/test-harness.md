@@ -13,7 +13,11 @@ Layers, platform notes, and examples live in Notion:
   it needs.
 - Write screenshots, logs, state dumps, or recordings to an ignored working
   directory.
-- Wait on observable state, not sleeps.
+- Wait on observable state.
+- A Sentry proof turns diagnostics on for the test profile, if needed, and
+  restores the previous setting after.
+- A file created with `files.copy` shares its MP4 conversion with the source. A
+  test that needs a file without an MP4 uploads a fresh one.
 - Checked-in files carry no device IPs, passwords, certificates, signing
   material, tokens, account identifiers, personal paths, or private content IDs.
 

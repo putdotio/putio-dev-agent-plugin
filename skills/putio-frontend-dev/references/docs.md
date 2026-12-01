@@ -10,7 +10,7 @@ templates live in Notion:
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
 - Code, tests, workflows, and release config are the doc. No
-  `docs/distribution.md`, behaviour specs, architecture overviews, testing
+  `docs/distribution.md`, behavior specs, architecture overviews, testing
   guides, or harness and lane catalogs; a rule a test pins is documented by
   that test. A step a human must take or a hazard no check catches (a store
   submission, a version pin, a setting outside the repo) gets a line in
@@ -21,10 +21,11 @@ templates live in Notion:
   summarizes it. Templates name the media route: `gh pr create --attach` or
   `gh pr comment --attach` (gh 2.99+).
 - With `AGENTS.md`, `CLAUDE.md` is a regular file containing only `@AGENTS.md`.
-  Some plugin installers reject repositories with symlinks.
 - Use repo-relative links, and check every command, path, link, and badge you
   write. Leave out volatile metrics such as test or coverage counts.
 - Mask user PII, and call third-party apps "ecosystem apps".
+
+Verify required files:
 
 ```bash
 test -e README.md && test -e CONTRIBUTING.md && test -e LICENSE
