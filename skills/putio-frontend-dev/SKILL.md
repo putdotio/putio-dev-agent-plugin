@@ -20,6 +20,8 @@ The target repo's `AGENTS.md`, docs, and code precedent win over this skill.
    - README, CONTRIBUTING, templates, agent docs: [docs](./references/docs.md)
    - Browser, native, TV, emulator, or device proof:
      [test harness](./references/test-harness.md)
+   - Playback that saves `start_from` or marks files played:
+     [played state](./references/played-state.md)
    - Harness setup through the `putio` CLI:
      [CLI harness](./references/cli-harness.md)
    - Machine tools and repo clones:
