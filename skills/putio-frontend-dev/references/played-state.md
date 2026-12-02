@@ -21,17 +21,19 @@ changes against the [scenarios](#scenarios) and say which ones you ran.
   rewatch saves a position.
 - Any progress keeps resume and shows the played eye on any saved position.
 
-## Proposed rules
+## Rules
 
-Apps disagree on these four. They are proposals and not yet approved: do not
-change an app to match unless the task asks for it.
+These three are settled. Some apps do not match yet; their repos track the
+change.
 
-| Rule                                               | Proposed                          | Differs today                                                           |
+| Rule                                               | Behavior                          | Not yet matching                                                        |
 | -------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------- |
 | Rewatch gate                                       | A position at 60 s or later saves | iOS `main` and `next`, tv-legacy (61 s or later)                        |
-| Threshold 100                                      | **Open**, see below               | web app and web TV, Android (position >= duration); others ended only   |
 | Rewatch past the threshold                         | No write; the mark stays 1        | Android, iOS, tv-legacy, tv-native-legacy, Roku (save the raw position) |
 | Bad threshold (out of range, non-integer, missing) | Fall back to 90                   | Android, iOS, Roku (clamp to 0–100)                                     |
+
+Threshold 100 is **open**. Web app, web TV and Android count position >=
+duration; the others wait for the ended event. Leave each app as it is.
 
 - Rewatch gate: "a replay under 60 s keeps 1". iOS uses `> 60`
   ([main](https://github.com/putdotio/putio-ios/blob/8afb2013dd/Putio/Features/MediaPlayers/PlayedRule.swift#L69),
@@ -70,11 +72,11 @@ value.
 | Background past threshold, rewind   |                                      | progress 100, seek 280, background, seek 20, progress 20, close | 100, 1            | Contract |
 | Audio without API duration, healed  | audio, no duration, `start_from` 280 | player reports 300, close                                       | 1; starts at 0    | Contract |
 | Any progress, play to the end       | threshold 0                          | progress 100, ended, close                                      | 100, 1            | Contract |
-| Rewatch gate at 59 s                | `start_from` 1                       | progress 59, close                                              | none              | Proposed |
-| Rewatch gate at 60 s                | `start_from` 1                       | progress 60, close                                              | 60                | Proposed |
-| Rewatch, seek past threshold        | `start_from` 1                       | seek 280, progress 280, close                                   | none              | Proposed |
-| Threshold 150                       | threshold 150                        | seek 280, close                                                 | 1                 | Proposed |
-| Threshold -5                        | threshold -5                         | seek 280, close                                                 | 1                 | Proposed |
-| Threshold missing                   | no threshold                         | seek 280, close                                                 | 1                 | Proposed |
+| Rewatch gate at 59 s                | `start_from` 1                       | progress 59, close                                              | none              | Settled  |
+| Rewatch gate at 60 s                | `start_from` 1                       | progress 60, close                                              | 60                | Settled  |
+| Rewatch, seek past threshold        | `start_from` 1                       | seek 280, progress 280, close                                   | none              | Settled  |
+| Threshold 150                       | threshold 150                        | seek 280, close                                                 | 1                 | Settled  |
+| Threshold -5                        | threshold -5                         | seek 280, close                                                 | 1                 | Settled  |
+| Threshold missing                   | no threshold                         | seek 280, close                                                 | 1                 | Settled  |
 | Threshold 100, close at the end     | threshold 100                        | progress 100, seek 300, close                                   | open              | Open     |
 | Threshold 100, ended                | threshold 100                        | progress 100, ended, close                                      | 100, 1            | Contract |
