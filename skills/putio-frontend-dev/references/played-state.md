@@ -1,82 +1,46 @@
 # Played state
 
-Read before changing how a player saves `start_from`, marks a file played, or
-reads the "Mark as played after" setting (`played_threshold_percent`).
+Read before changing how a player saves `start_from` or marks a file played.
 
-Every player app implements this rule on its own: the web app and web TV,
-tv-legacy, tv-native-legacy, Android, iOS (`main` and `next`), and Roku. Test
-changes against the [scenarios](#scenarios) and say which ones you ran.
-
-## Contract
-
-- `start_from` 1 marks a video or audio file played. 0 and 2 to 4 read as not
-  started. 5 or more is a resume position in seconds.
-- Threshold choices are Any progress (0), 80, 90 (default) and 95. Show any
-  other value the account already holds.
-- A session that ends at or past the threshold, or fires the player's ended
-  event, writes 1.
-- A saved position past the threshold writes 1 on open, or once the player
-  reports a duration when the API sent none, and playback starts at 0.
-- Opening a played file starts a rewatch at 0. The mark stays 1 until the
-  rewatch saves a position.
-- Any progress keeps resume and shows the played eye on any saved position.
+Each player app implements this on its own. Run the scenarios below against
+the app you change, and name the ones you ran.
 
 ## Rules
 
-These three are settled. Some apps do not match yet; their repos track the
-change.
+- `start_from` 1 means played. 0 and 2 to 4 mean not started. 5 or more is a
+  resume position in seconds.
+- "Mark as played after" (`played_threshold_percent`) is Any progress (0), 80,
+  90 (default) or 95.
+- The player's ended event writes 1. So does a session that ends at or past
+  the threshold.
+- Opening a file saved past the threshold writes 1 and starts at 0. Audio has
+  no duration in the API, so judge it once the player reports one.
+- Opening a played file starts at 0. The mark stays 1 until the rewatch passes
+  about 60 s.
 
-| Rule                                               | Behavior                          | Not yet matching                                                        |
-| -------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------- |
-| Rewatch gate                                       | A position at 60 s or later saves | iOS `main` and `next`, tv-legacy (61 s or later)                        |
-| Rewatch past the threshold                         | No write; the mark stays 1        | Android, iOS, tv-legacy, tv-native-legacy, Roku (save the raw position) |
-| Bad threshold (out of range, non-integer, missing) | Fall back to 90                   | Android, iOS, Roku (clamp to 0–100)                                     |
+## Known differences
 
-Threshold 100 is **open**. Web app, web TV and Android count position >=
-duration; the others wait for the ended event. Leave each app as it is.
+Apps differ on these edge cases. Leave them as they are unless the task asks.
 
-- Rewatch gate: "a replay under 60 s keeps 1". iOS uses `> 60`
-  ([main](https://github.com/putdotio/putio-ios/blob/8afb2013dd/Putio/Features/MediaPlayers/PlayedRule.swift#L69),
-  [next](https://github.com/putdotio/putio-ios/blob/3054c37ceb/Packages/PutioCore/Sources/PutioDomain/Playback/VideoPositionReporter.swift#L198));
-  [Android](https://github.com/putdotio/putio-android/blob/11d39c5e06/domain/playback/src/main/kotlin/io/putdotio/android/playback/PlaybackPositionWriter.kt#L161-L167)
-  and [Roku](https://github.com/putdotio/putio-roku/blob/96a78f994e/components/shared/PlayedState.brs#L120)
-  use `>= 60`.
-- Threshold 100 is open. Waiting for the ended event
-  ([iOS](https://github.com/putdotio/putio-ios/blob/3054c37ceb/Packages/PutioCore/Sources/PutioDomain/Playback/PlayedRule.swift#L27-L30),
-  [Roku](https://github.com/putdotio/putio-roku/blob/96a78f994e/components/shared/PlayedState.brs#L89-L98))
-  misses one case: Chromium fires no `ended` after a paused seek to the end, so
-  web would keep the position. Counting position >= duration
-  ([Android](https://github.com/putdotio/putio-android/blob/11d39c5e06/core/common/src/main/kotlin/io/putdotio/android/files/PlayedThreshold.kt#L9-L11))
-  covers it. Leave each app as it is until the product call lands.
-- Rewatch past the threshold: a raw save flips the eye off until the session
-  closes or the next open heals it
-  ([Android](https://github.com/putdotio/putio-android/blob/11d39c5e06/domain/playback/src/main/kotlin/io/putdotio/android/playback/PlaybackPositionWriter.kt#L161-L169),
-  [Roku](https://github.com/putdotio/putio-roku/blob/96a78f994e/components/shared/PlayedState.brs#L115-L121)).
-- Bad threshold: clamping turns -5 into Any progress and 150 into 100, which
-  the user never picked
-  ([Android](https://github.com/putdotio/putio-android/blob/11d39c5e06/core/common/src/main/kotlin/io/putdotio/android/files/PlayedThreshold.kt#L16),
-  [iOS](https://github.com/putdotio/putio-ios/blob/3054c37ceb/Packages/PutioCore/Sources/PutioDomain/Playback/PlayedRule.swift#L18),
-  [Roku](https://github.com/putdotio/putio-roku/blob/96a78f994e/components/shared/PlayedState.brs#L28-L33)).
+- Rewatch past the threshold: web keeps 1; the other apps save the position
+  until close.
+- Bad threshold values: web and the TV apps fall back to 90; Android, iOS and
+  Roku clamp to 0–100.
+- Threshold 100: web and Android count position at the end; the other apps
+  wait for the ended event.
 
 ## Scenarios
 
-Duration 300 s and threshold 90 (mark at 270 s) unless a row says otherwise.
-Each progress event is one save tick, past the app's save interval. Writes
-list the `start_from` values sent, without writes equal to the current server
-value.
+A 300 s video at threshold 90 (played at 270 s) unless the row says otherwise.
+Writes are the `start_from` values the app sends.
 
-| Scenario                            | Setup                                | Events                                                          | Writes            | Rule     |
-| ----------------------------------- | ------------------------------------ | --------------------------------------------------------------- | ----------------- | -------- |
-| Open played, leave at 30 s          | `start_from` 1                       | progress 30, close                                              | none; starts at 0 | Contract |
-| Replay after the end, leave at 15 s |                                      | progress 100, ended, restart, progress 15, close                | 100, 1            | Contract |
-| Background past threshold, rewind   |                                      | progress 100, seek 280, background, seek 20, progress 20, close | 100, 1            | Contract |
-| Audio without API duration, healed  | audio, no duration, `start_from` 280 | player reports 300, close                                       | 1; starts at 0    | Contract |
-| Any progress, play to the end       | threshold 0                          | progress 100, ended, close                                      | 100, 1            | Contract |
-| Rewatch gate at 59 s                | `start_from` 1                       | progress 59, close                                              | none              | Settled  |
-| Rewatch gate at 60 s                | `start_from` 1                       | progress 60, close                                              | 60                | Settled  |
-| Rewatch, seek past threshold        | `start_from` 1                       | seek 280, progress 280, close                                   | none              | Settled  |
-| Threshold 150                       | threshold 150                        | seek 280, close                                                 | 1                 | Settled  |
-| Threshold -5                        | threshold -5                         | seek 280, close                                                 | 1                 | Settled  |
-| Threshold missing                   | no threshold                         | seek 280, close                                                 | 1                 | Settled  |
-| Threshold 100, close at the end     | threshold 100                        | progress 100, seek 300, close                                   | open              | Open     |
-| Threshold 100, ended                | threshold 100                        | progress 100, ended, close                                      | 100, 1            | Contract |
+| Scenario                         | Setup                                | Steps                                                  | Expect                |
+| -------------------------------- | ------------------------------------ | ------------------------------------------------------ | --------------------- |
+| Play to the end                  |                                      | play to 100 s, ended, close                            | writes 100, 1         |
+| Leave past the threshold         |                                      | play to 100 s, seek to 280 s, close                    | writes 100, 1         |
+| Open a played file               | `start_from` 1                       | play to 30 s, close                                    | starts at 0, no write |
+| Replay after the end             |                                      | play to 100 s, ended, replay, play to 15 s, close      | writes 100, 1         |
+| Background past threshold        |                                      | play to 100 s, seek to 280 s, background, seek to 20 s | writes 100, 1         |
+| Open a file saved past threshold | `start_from` 280                     | open                                                   | writes 1, starts at 0 |
+| Audio without an API duration    | audio, no duration, `start_from` 280 | player reports 300 s                                   | writes 1, starts at 0 |
+| Any progress, play to the end    | threshold 0                          | play to 100 s, ended, close                            | writes 100, 1         |
