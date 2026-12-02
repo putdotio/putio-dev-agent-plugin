@@ -12,3 +12,7 @@ overrides:
 minimumReleaseAgeExclude:
   - "@putdotio/*"
   - "@uinaf/*"
+
+permissions:
+  everystate:
+    skills: false

@@ -1,0 +1,5 @@
+{"state": {"pct": 90, "startFrom": 0, "dur": 0, "phase": "opening", "pos": 0, "stored": 0}}
+{"action": "Open", "state": {"pos": 0, "stored": 0}}
+{"action": "Progress", "state": {"pos": 280}}
+{"action": "Save", "state": {"stored": 280}}
+{"action": "Close", "state": {"phase": "closed", "stored": 280}}

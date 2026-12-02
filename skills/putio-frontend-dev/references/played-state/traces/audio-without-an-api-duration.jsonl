@@ -1,0 +1,3 @@
+{"state": {"pct": 90, "startFrom": 280, "dur": 0, "phase": "opening", "pos": 0, "stored": 280}}
+{"action": "Open", "state": {"pos": 280, "stored": 280}}
+{"action": "DurationReported", "state": {"dur": 300, "pos": 0, "stored": 1}}

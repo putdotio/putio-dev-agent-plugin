@@ -45,6 +45,9 @@ jobs:
       - name: Run repository verification
         run: pnpm run verify
 
+      - name: Model-check played state
+        run: pnpm run played-state:model
+
       - uses: putdotio/.github/.github/actions/links@5f34c3a75a452ff6e72662483d657b50c3f8bc3a # v2.3.5
 
       - if: ${{ !cancelled() }}

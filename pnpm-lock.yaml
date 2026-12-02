@@ -191,6 +191,9 @@ importers:
       '@uinaf/skillcheck':
         specifier: 1.7.7
         version: 1.7.7
+      everystate:
+        specifier: 0.4.6
+        version: 0.4.6
       github-actionlint:
         specifier: 1.7.12
         version: 1.7.12
@@ -350,6 +353,11 @@ packages:
     resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
     engines: {node: '>=18'}
 
+  everystate@0.4.6:
+    resolution: {integrity: sha512-F3hYKL4Bwme4twBvSo5rJQMqZGMjXxG8Ov7jO9Qhirvgi8qJ6Ugp3cGcG4oTlRqR1qr3EQZU0XMMq8OIVVQlqw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   github-actionlint@1.7.12:
     resolution: {integrity: sha512-kSVz5clt9voatp2Tdh1BETKNooT358/nPChYseaDC4M6f9Hc/sBRMbhagx2FTu2F/WHzDoxlNPh2EqwBngTYQg==}
     engines: {node: '>=18.0.0'}
@@ -459,6 +467,8 @@ snapshots:
   adm-zip@0.6.1: {}
 
   chownr@3.0.0: {}
+
+  everystate@0.4.6: {}
 
   github-actionlint@1.7.12:
     dependencies:

@@ -10,10 +10,13 @@
     "lint:actions": "github-actionlint .github/workflows/*.yml",
     "markdown:check": "oxfmt --check \"**/*.md\"",
     "skills:lint": "skillcheck lint",
-    "verify": "pnpm run lint:actions && pnpm run markdown:check && pnpm run skills:lint"
+    "verify": "pnpm run lint:actions && pnpm run markdown:check && pnpm run skills:lint && pnpm run played-state",
+    "played-state": "node scripts/played-state.mjs",
+    "played-state:model": "node scripts/played-state.mjs --model"
   },
   "devDependencies": {
     "@uinaf/skillcheck": "1.7.7",
+    "everystate": "0.4.6",
     "github-actionlint": "1.7.12",
     "oxfmt": "0.81.0"
   }
