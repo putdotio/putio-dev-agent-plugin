@@ -34,6 +34,10 @@ Layers, platform notes, and examples live in Notion:
 - Harness payloads hold only non-account test fixtures. Unattended runs use
   dedicated machine identities.
 - Through the `putio` CLI, follow the [CLI harness](./cli-harness.md) contract.
+- Before driving a sign-in page, look for the app's debug switch that takes an
+  access token, such as a `PUTIO_E2E_*` launch variable. Launch with the test
+  profile's OAuth token in the process environment (`SIMCTL_CHILD_<NAME>` for
+  `simctl launch`), never as an argument.
 
 ## Device-code budget
 
