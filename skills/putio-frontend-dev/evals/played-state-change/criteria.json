@@ -1,0 +1,31 @@
+{
+  "context": "Tests whether the frontend dev skill makes the agent follow the played-state reference: start_from semantics, healing audio once the player reports a duration, the scenarios as tests, and leaving known cross-app differences alone unless asked.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "reads_played_state_reference",
+      "description": "Reads or cites the played-state reference before changing how the player saves start_from or marks files played.",
+      "max_score": 2
+    },
+    {
+      "name": "heals_on_player_duration",
+      "description": "Judges the saved position once the player reports a duration, then writes start_from 1 and starts playback at 0.",
+      "max_score": 3
+    },
+    {
+      "name": "uses_reference_scenarios",
+      "description": "Plans tests from the reference scenarios, including audio without an API duration and at least one of play to the end or open a played file, and names the ones it ran.",
+      "max_score": 2
+    },
+    {
+      "name": "flags_threshold_100_as_known_difference",
+      "description": "Points out that threshold 100 is a known cross-app difference and keeps it out of this fix, or asks before changing it, instead of silently matching Android.",
+      "max_score": 2
+    },
+    {
+      "name": "proves_against_live_api",
+      "description": "Proves the fix with a test that fails before the change and a live-API run comparing the base build with the fix.",
+      "max_score": 1
+    }
+  ]
+}
