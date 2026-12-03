@@ -13,7 +13,7 @@
     "verify": "pnpm run lint:actions && pnpm run markdown:check && pnpm run skills:lint"
   },
   "devDependencies": {
-    "@uinaf/skillcheck": "1.7.7",
+    "@uinaf/skillcheck": "1.7.8",
     "github-actionlint": "1.7.12",
     "oxfmt": "0.81.0"
   }
