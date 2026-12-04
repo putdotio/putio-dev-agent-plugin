@@ -27,9 +27,10 @@ templates live in Notion:
   write. Leave out volatile metrics such as test or coverage counts.
 - Mask user PII, and call third-party apps "ecosystem apps".
 
-Verify required files:
+Verify required files (`putdotio/.github` omits `CONTRIBUTING.md`):
 
 ```bash
-test -e README.md && test -e CONTRIBUTING.md && test -e LICENSE
+test -e README.md && test -e LICENSE
+test "$(basename "$(git remote get-url origin 2>/dev/null)" .git)" = ".github" || test -e CONTRIBUTING.md
 test ! -e AGENTS.md || { test -f CLAUDE.md && ! test -L CLAUDE.md && test "$(cat CLAUDE.md)" = "@AGENTS.md"; }
 ```
