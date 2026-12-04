@@ -7,8 +7,9 @@ the app you change, and name the ones you ran.
 
 ## Rules
 
-- `start_from` 1 means played. 0 and 2 to 4 mean not started. 5 or more is a
-  resume position in seconds.
+- `start_from` 0 (or missing) means not started, 1 means played, and 2 or more
+  means started at that second (players never write positions below 5 s, so
+  saved positions are 5 or more).
 - "Mark as played after" (`played_threshold_percent`) is Any progress (0), 80,
   90 (default) or 95.
 - The player's ended event writes 1. So does a session that ends at or past
