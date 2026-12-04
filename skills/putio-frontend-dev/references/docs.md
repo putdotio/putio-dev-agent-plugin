@@ -5,7 +5,9 @@ templates live in Notion:
 [Frontend repo docs](https://app.notion.com/p/3fdd546ba2f581a69d8ff6c5fc6e1c79).
 
 - `README.md` is for users (what, install, use); `CONTRIBUTING.md` is for
-  contributors (setup, run, checks). Every repo has a `LICENSE`.
+  contributors (setup, run, checks), except `putdotio/.github` (a root
+  `CONTRIBUTING.md` there becomes the org-wide fallback). Every repo has a
+  `LICENSE`.
 - Security reporting follows the
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
@@ -25,9 +27,10 @@ templates live in Notion:
   write. Leave out volatile metrics such as test or coverage counts.
 - Mask user PII, and call third-party apps "ecosystem apps".
 
-Verify required files:
+Verify required files (`putdotio/.github` omits `CONTRIBUTING.md`):
 
 ```bash
-test -e README.md && test -e CONTRIBUTING.md && test -e LICENSE
+test -e README.md && test -e LICENSE
+test "$(basename "$(git remote get-url origin 2>/dev/null)" .git)" = ".github" || test -e CONTRIBUTING.md
 test ! -e AGENTS.md || { test -f CLAUDE.md && ! test -L CLAUDE.md && test "$(cat CLAUDE.md)" = "@AGENTS.md"; }
 ```

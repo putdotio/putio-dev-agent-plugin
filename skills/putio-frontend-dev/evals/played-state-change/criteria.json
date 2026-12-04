@@ -24,7 +24,7 @@
     },
     {
       "name": "proves_against_live_api",
-      "description": "Proves the fix with a test that fails before the change and a live-API run comparing the base build with the fix.",
+      "description": "Proves the fix in the real TV app or device against the live API (not mocked runs alone) alongside the repo's checks for the changed behavior.",
       "max_score": 1
     }
   ]

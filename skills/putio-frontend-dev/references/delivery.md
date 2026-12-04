@@ -56,4 +56,7 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 - CI reads Environment secrets or OIDC; it never decrypts the vault or calls
   `op`.
 - Public docs name only the input variable, commands, and output path, never
-  vault names, payload paths, recipients, or account identifiers.
+  vault names, payload paths, recipients, or account identifiers. Non-secret
+  OIDC federation IDs used as shared workflow/action defaults (such as
+  `actions/beta-notes` in `putdotio/.github`) are exempt; this plugin also
+  intentionally keeps its Notion hub links and `repos.json` inventory.

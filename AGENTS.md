@@ -23,6 +23,4 @@ Contributor guidance for this public put.io skill catalog.
 - Keep eval scenarios under `skills/<name>/evals/<scenario>/` as `task.md`
   plus `criteria.json`. Update an eval only when its scenario or acceptance
   criteria changed.
-- Setup: `pnpm install --frozen-lockfile`. Proof for every change:
-  `pnpm run verify`.
-- Use repo-relative links in checked-in Markdown.
+- Setup, validation, and PR notes: [CONTRIBUTING.md](CONTRIBUTING.md).

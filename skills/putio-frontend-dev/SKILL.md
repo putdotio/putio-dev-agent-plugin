@@ -48,7 +48,8 @@ checkout path, owning teams, and visibility.
 - Frontend repos list `frontend` in `owns`. A cross-repo task iterates those,
   includes SDKs only when the task does, and runs each repo's own verify.
 - In shared repos, frontend work lives in `putdotio/.github`'s `frontend-*`
-  workflows and this plugin's `putio-*` skills.
+  workflows, shared `actions/*`, and Renovate presets, and in this plugin's
+  `putio-frontend-dev` and `putio-sdk-dev` skills.
 - Check `visibility` before quoting across repos: private content stays in
   private repos.
 
