@@ -22,7 +22,7 @@
     { "name": "putio-mcp", "repo": "putdotio/putio-mcp", "path": "~/projects/putdotio/putio-mcp", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "mcp", "model-context-protocol", "typescript", "putio-api", "developer-tools"] },
     { "name": "putio-roku", "repo": "putdotio/putio-roku", "path": "~/projects/putdotio/putio-roku", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "roku", "brightscript", "tv", "streaming"] },
     { "name": "putio-sync", "repo": "putdotio/putio-sync", "path": "~/projects/putdotio/putio-sync", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "sync"] },
-    { "name": "putio-sync-desktop", "repo": "putdotio/putio-sync-desktop", "path": "~/projects/putdotio/putio-sync-desktop", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": null }
+    { "name": "putio-sync-desktop", "repo": "putdotio/putio-sync-desktop", "path": "~/projects/putdotio/putio-sync-desktop", "owns": ["frontend"], "mode": "managed", "visibility": "public" }
   ],
   "extensions": [
     { "name": "putio-webextension", "repo": "putdotio/putio-webextension", "path": "~/projects/putdotio/putio-webextension", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "browser-extension", "chrome-extension", "firefox-extension", "javascript"] },

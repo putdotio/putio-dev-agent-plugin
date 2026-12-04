@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-dev
-description: "put.io end-user apps and shared frontend packages: build or review UI, design canvases, DESIGN.md, tests, test harnesses, docs, delivery, and machine setup. Use in a put.io frontend repository or for put.io frontend conventions. SDK and API client work, putio CLI consumer operations (CLI use inside a test harness stays here), browser-only put.io inspection, and non-put.io frontends belong elsewhere."
+description: "put.io end-user apps and shared frontend packages: UI, design canvases, DESIGN.md, harnesses, docs, delivery, and setup. Use in a put.io frontend repo or for put.io frontend conventions. SDKs, putio CLI consumer use, browser-only inspection, and non-put.io frontends belong elsewhere."
 ---
 
 # put.io frontend development
@@ -78,6 +78,9 @@ checkout path, owning teams, and visibility.
 - **PR bodies**: the outcome, real risks, what stayed unverified, and one
   visual aid (screenshot, recording, Mermaid, table, or code sample). Leave out
   test counts, command logs, and review history.
+- **Review & ownership**: a review finding is a defect only when it breaks the
+  spec the work implements; quote the contract line before changing code. Never
+  move knowledge the backend owns, such as playability, into a client.
 - **Conventions**: record non-obvious ones in the nearest `AGENTS.md`.
 
 ## Proof
@@ -90,9 +93,6 @@ checkout path, owning teams, and visibility.
   Look at the rendered result yourself.
 - Mocked runs and fixture screenshots are regression tests. They are never
   proof and never PR visuals.
-- A review finding is a defect only when it breaks the spec the work
-  implements. Quote the contract line before changing code. Never move
-  knowledge the backend owns, such as playability, into a client.
 - Reuse passing proof while its source, inputs, and environment are unchanged.
 - Name each proof you could not run and what blocked it. Finding a command
   does not authorize live actions.
