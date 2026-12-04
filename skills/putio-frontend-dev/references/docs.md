@@ -5,7 +5,9 @@ templates live in Notion:
 [Frontend repo docs](https://app.notion.com/p/3fdd546ba2f581a69d8ff6c5fc6e1c79).
 
 - `README.md` is for users (what, install, use); `CONTRIBUTING.md` is for
-  contributors (setup, run, checks). Every repo has a `LICENSE`.
+  contributors (setup, run, checks), except `putdotio/.github` (a root
+  `CONTRIBUTING.md` there becomes the org-wide fallback). Every repo has a
+  `LICENSE`.
 - Security reporting follows the
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
