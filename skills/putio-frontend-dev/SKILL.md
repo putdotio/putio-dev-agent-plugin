@@ -37,6 +37,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 - **Ownership & review:** Never move backend-owned logic (such as playability) into a client. Treat a review finding as a defect only when it breaks the spec; quote the contract line before changing code.
 - **Delivery:** Merging/pushing to `main` is delivery (including triggered deploys). Ask first for manual deploy/publish, secret/provider changes, writes outside the forge, or force-pushes.
 - **PR bodies:** Outcome, real risks, unverified gaps, and one visual aid (screenshot, recording, Mermaid, table, or code sample). Omit test counts, command logs, and review history.
+- **Fixtures:** Name seeded content from the [demo library](./references/test-harness.md#demo-library), so any capture can ship in a store listing.
 - **Conventions:** Record non-obvious ones in the nearest `AGENTS.md`.
 
 ## Proof

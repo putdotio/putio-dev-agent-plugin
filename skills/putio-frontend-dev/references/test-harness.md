@@ -21,6 +21,21 @@ Layers, platform notes, and examples live in Notion:
 - Checked-in files carry no device IPs, passwords, certificates, signing
   material, tokens, account identifiers, personal paths, or private content IDs.
 
+## Demo library
+
+Seeded files, folders, and people reach screenshots and store listings, so
+they carry plain names any listing can show.
+
+- Titles: the CC-BY Blender open movies: Big Buck Bunny, Cosmos Laundromat,
+  Elephants Dream, Sintel, Spring, Sprite Fright, Tears of Steel.
+- Episodes: `Sprite Fright – Episode 1.mkv`. Subtitles take the video's name
+  plus `.en.srt`.
+- Music: `Spring – Main Theme.flac`.
+- Long names: `Cosmos Laundromat – First Cycle (Director's Commentary Edition).mkv`.
+- People: fictional first names.
+- Release-style input (resolution, codec, release group, `SxxEyy`) lives inside
+  the parser test that needs it, with `PUTIO` as the group.
+
 ## Auth
 
 - Use a repository-configured test profile, never a developer's cookies,

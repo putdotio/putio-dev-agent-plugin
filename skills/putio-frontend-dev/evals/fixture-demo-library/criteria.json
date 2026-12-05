@@ -1,0 +1,31 @@
+{
+  "context": "Tests whether the frontend dev skill steers seeded fixtures to the shared demo library so captures can ship in store listings.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "uses_demo_library_titles",
+      "description": "Renames seeded files and folders to the CC-BY Blender open movies from the demo library, such as Sprite Fright, Sintel, or Tears of Steel, with plain names like `Sprite Fright – Episode 1.mkv`.",
+      "max_score": 3
+    },
+    {
+      "name": "drops_release_tags_from_fixtures",
+      "description": "Removes resolution, codec, release group, and `SxxEyy` markers from anything the app renders, because store screenshots show those names.",
+      "max_score": 3
+    },
+    {
+      "name": "keeps_parser_coverage_in_tests",
+      "description": "Keeps release-style input inside the parser tests that need it, using `PUTIO` as the release group, so episode-marker and group parsing stay covered.",
+      "max_score": 2
+    },
+    {
+      "name": "covers_people_and_long_names",
+      "description": "Uses fictional first names for people and a long demo-library title for truncation cases.",
+      "max_score": 1
+    },
+    {
+      "name": "notes_snapshot_follow_through",
+      "description": "Notes that snapshot or visual baselines showing the old names need re-recording.",
+      "max_score": 1
+    }
+  ]
+}
