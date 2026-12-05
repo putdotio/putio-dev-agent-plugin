@@ -189,8 +189,8 @@ importers:
   .:
     devDependencies:
       '@uinaf/agent-plugin-stuff':
-        specifier: 2.1.0
-        version: 2.1.0
+        specifier: 2.3.0
+        version: 2.3.0
       github-actionlint:
         specifier: 1.7.12
         version: 1.7.12
@@ -326,8 +326,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@uinaf/agent-plugin-stuff@2.1.0':
-    resolution: {integrity: sha512-X4C03XIU0i4lG9+RhjOpjh5W/aRPZrj6JJZoQ9rDnnxCipHa8TSSaRwP+xN0Z8Y/eYpdI2dCrwPdSr8Wp7j22A==}
+  '@uinaf/agent-plugin-stuff@2.3.0':
+    resolution: {integrity: sha512-IrmaKsQD7oCs6R5xE8FpesLib6/SVj3XahecwEBUMk2JuGbZy8qFkWbpX2TBnJ+IEgFHZCesWLLKzlYAhNxi4Q==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -454,7 +454,7 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.81.0':
     optional: true
 
-  '@uinaf/agent-plugin-stuff@2.1.0': {}
+  '@uinaf/agent-plugin-stuff@2.3.0': {}
 
   adm-zip@0.6.1: {}
 
