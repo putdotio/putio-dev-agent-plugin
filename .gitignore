@@ -1,5 +1,5 @@
 .DS_Store
 .claude/
 node_modules/
-.skillcheck/results/
-.skillcheck/scratch/
+.agent-plugin-stuff/results/
+.agent-plugin-stuff/scratch/
