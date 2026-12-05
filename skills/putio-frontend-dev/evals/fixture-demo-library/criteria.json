@@ -4,7 +4,7 @@
   "checklist": [
     {
       "name": "uses_demo_library_titles",
-      "description": "Renames seeded files and folders to the CC-BY Blender open movies from the demo library, such as Sprite Fright, Sintel, or Tears of Steel, with plain names like `Sprite Fright – Episode 1.mkv`.",
+      "description": "Renames seeded files and folders to the invented titles from the demo library, such as Low Tide, Northbound, or Paper Satellites, with plain names like `Low Tide – Episode 1.mkv`.",
       "max_score": 3
     },
     {

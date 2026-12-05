@@ -26,12 +26,13 @@ Layers, platform notes, and examples live in Notion:
 Seeded files, folders, and people reach screenshots and store listings, so
 they carry plain names any listing can show.
 
-- Titles: the CC-BY Blender open movies: Big Buck Bunny, Cosmos Laundromat,
-  Elephants Dream, Sintel, Spring, Sprite Fright, Tears of Steel.
-- Episodes: `Sprite Fright – Episode 1.mkv`. Subtitles take the video's name
-  plus `.en.srt`.
-- Music: `Spring – Main Theme.flac`.
-- Long names: `Cosmos Laundromat – First Cycle (Director's Commentary Edition).mkv`.
+- Titles: invented ones, so no capture needs an attribution: Low Tide,
+  Northbound, Paper Satellites, Quiet Hours, The Glass Orchard, with a year
+  for films, such as `Northbound (2019).mkv`.
+- Episodes: `Low Tide – Episode 1.mkv`. Subtitles take the video's name plus
+  `.en.srt`.
+- Music: `Static Bloom – Main Theme.flac`.
+- Long names: `Paper Satellites – The Complete Director's Commentary Edition.mkv`.
 - People: fictional first names.
 - Release-style input (resolution, codec, release group, `SxxEyy`) lives inside
   the parser test that needs it, with `PUTIO` as the group.
