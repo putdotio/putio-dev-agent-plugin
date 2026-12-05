@@ -43,7 +43,8 @@ claude plugin install putio-dev@putio
 The marketplace serves `main`.
 
 Codex takes the same marketplace with `codex plugin marketplace add` and
-`codex plugin add`. The root `plugin.json` follows
+`codex plugin add`. Cursor and Grok Build read `.cursor-plugin/plugin.json`.
+The root `plugin.json` follows
 [Agent Plugins](https://agent-plugins.org) for other clients that install
 plugins from Git.
 
