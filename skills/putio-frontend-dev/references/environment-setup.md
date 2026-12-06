@@ -18,10 +18,9 @@ mise use -g gh jq age sops github:putdotio/putio-cli
 
 ## AWS
 
-Members with AWS access sign in once a day with
-`aws login --profile putio-admin`. Use `putio-ro` by default and for agents,
-`putio-rw` for changes that delete nothing, and `putio-admin` only for
-OpenTofu, IAM, and deletes. Profile setup lives in the
+Inspect AWS with the read-only profile by default, including from agents. Use
+the write profile only for changes, and admin only for OpenTofu, IAM, and
+deletes. Profiles and sign-in live in the
 [putdotio/infra README](https://github.com/putdotio/infra#aws-profiles).
 
 ## Repositories
