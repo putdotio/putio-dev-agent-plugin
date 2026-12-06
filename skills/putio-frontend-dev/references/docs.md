@@ -11,12 +11,12 @@ templates live in Notion:
 - Security reporting follows the
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
-- Code, tests, workflows, and release config are the doc. No behavior specs,
-  architecture overviews, testing guides, or harness and lane catalogs; a rule a
-  test pins is documented by that test. Store-distributed apps may keep
-  `docs/distribution.md` for release lanes, store listings, and signing rules. A
-  step a human must take or a hazard no check catches (a store submission, a
-  version pin, a setting outside the repo) gets a line in `AGENTS.md` or
+- Code, tests, workflows, and release config are the doc. No
+  `docs/distribution.md`, behavior specs, architecture overviews, testing
+  guides, or harness and lane catalogs; workflows own CI and release mechanics,
+  private store and signing runbooks live in Notion Delivery, and a rule a test
+  pins is documented by that test. A step a human must take or a hazard no check
+  catches (a version pin or a local repo quirk) gets a line in `AGENTS.md` or
   `CONTRIBUTING.md` that links its owner. Extra docs are for users of a shipped
   package or for license text.
 - Docs use kebab-case names, such as `docs/migrating-v12.md`.
