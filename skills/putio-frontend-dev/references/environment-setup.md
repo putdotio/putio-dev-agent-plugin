@@ -16,6 +16,13 @@ mise use -g gh jq age sops github:putdotio/putio-cli
 - `putio`: the put.io CLI test harnesses use; see
   [CLI harness](./cli-harness.md)
 
+## AWS
+
+Inspect AWS with the read-only profile by default, including from agents. Use
+the write profile only for changes, and admin only for OpenTofu, IAM, and
+deletes. Profiles and sign-in live in the
+[putdotio/infra README](https://github.com/putdotio/infra#aws-profiles).
+
 ## Repositories
 
 Point `registry` at this skill's installed `repos.json`, then clone every
