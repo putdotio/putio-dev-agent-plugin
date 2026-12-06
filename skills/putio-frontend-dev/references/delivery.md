@@ -3,15 +3,11 @@
 Workflow detail lives in the put.io Notion:
 
 - [Delivery model](https://app.notion.com/p/3ded546ba2f58103ae8ce55b0f7a7f9d):
-  targets, trusted refs, release identities
+  targets, trusted refs, release identities, workflow YAML mechanics
 - [Release security](https://app.notion.com/p/3ded546ba2f581a39ec9e28f38e6d3fc):
   rulesets, runners, CI cost, incident runbook
-- [Release workflow mechanics](https://app.notion.com/p/3fdd546ba2f58124966ce3993500204e):
-  workflow YAML
-- [Repo secrets setup](https://app.notion.com/p/3fdd546ba2f5813d8a36fd219d145900):
-  per-repo environment and local secret layout
 - [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228):
-  vault layout and test accounts
+  vault layout, repo secret setup, and test accounts
 
 Each repo's workflows and release config own its targets, triggers, and gates.
 
