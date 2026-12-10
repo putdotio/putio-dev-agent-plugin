@@ -2,7 +2,6 @@
   "baseUrl": "https://static.put.io/fonts",
   "families": {
     "GT America": {
-      "aliases": [],
       "files": [
         {
           "file": "gt-america-standard-thin.otf",
@@ -66,8 +65,7 @@
         }
       ]
     },
-    "Berkeley Mono": {
-      "aliases": ["Berkeley Mono Variable"],
+    "Berkeley Mono Variable": {
       "files": [
         {
           "file": "berkeley-mono-variable.ttf",

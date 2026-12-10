@@ -22,7 +22,7 @@ export type Row = { item: string; status: Status; fix: string };
 export type Verb = "check" | "converge";
 
 export type FontFile = { file: string; path: string; sha256: string; style: string };
-export type FontFamily = { aliases: string[]; files: FontFile[] };
+export type FontFamily = { files: FontFile[] };
 export type FontCatalog = { baseUrl: string; families: Record<string, FontFamily> };
 export type Mcp = { match: string; probe: string };
 export type HumanItem = { item: string; fix: string };
@@ -79,7 +79,6 @@ export function parseFontCatalog(value: unknown): FontCatalog {
     const at = `fonts.families.${name}`;
     const family = record(raw, at);
     families[name] = {
-      aliases: list(family.aliases, `${at}.aliases`, text),
       files: list(family.files, `${at}.files`, (f, fat) => {
         const file = record(f, fat);
         const sha256 = text(file.sha256, `${fat}.sha256`);
@@ -183,11 +182,6 @@ export function parseRegistry(value: unknown): RepoEntry[] {
 }
 
 export function parseFcList(output: string, families: Record<string, FontFamily>): Set<string> {
-  const canonical = new Map<string, string>();
-  for (const [name, family] of Object.entries(families)) {
-    canonical.set(name, name);
-    for (const alias of family.aliases) canonical.set(alias, name);
-  }
   const styles = new Set<string>();
   for (const line of output.split("\n")) {
     const sep = line.indexOf(":");
@@ -198,8 +192,8 @@ export function parseFcList(output: string, families: Record<string, FontFamily>
       .replace(/^style=/, "")
       .split(",");
     for (const name of names) {
-      const family = canonical.get(name.trim());
-      if (!family) continue;
+      const family = name.trim();
+      if (!families[family]) continue;
       for (const style of styleList) styles.add(`${family}\t${style.trim()}`);
     }
   }
@@ -465,7 +459,7 @@ export class Setup {
   registeredStyles(): Set<string> {
     const families = this.catalog.fonts.families;
     if (this.mac) {
-      const names = Object.entries(families).flatMap(([name, f]) => [name, ...f.aliases]);
+      const names = Object.keys(families);
       const script = `ObjC.import("AppKit");const m=$.NSFontManager.sharedFontManager;const out=[];for(const f of ${JSON.stringify(names)}){const mem=m.availableMembersOfFontFamily(f);if(mem.isNil())continue;out.push(f+":"+ObjC.deepUnwrap(mem).map(x=>x[1]).join(","))}out.join("\\n")`;
       return parseFcList(run("osascript", ["-l", "JavaScript", "-e", script]).stdout, families);
     }

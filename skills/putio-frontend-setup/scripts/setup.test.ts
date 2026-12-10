@@ -29,8 +29,8 @@ test("both profiles get the same MCPs and fonts", () => {
   assert.deepEqual(catalog.profiles.sandbox?.fonts, catalog.profiles.workstation?.fonts);
 });
 
-test("catalog installs one Berkeley Mono file", () => {
-  assert.equal(catalog.fonts.families["Berkeley Mono"]?.files.length, 1);
+test("catalog installs one Berkeley Mono Variable file", () => {
+  assert.equal(catalog.fonts.families["Berkeley Mono Variable"]?.files.length, 1);
 });
 
 test("profile rejects an unknown font family", () => {
@@ -88,12 +88,13 @@ test("args require an explicit profile", () => {
   });
 });
 
-test("fc-list output maps aliases and comma lists", () => {
+test("fc-list output matches family names exactly", () => {
   const styles = parseFcList(
     [
       "GT America:style=Thin",
       "GT America:style=Bold Italic,Italic",
       "Berkeley Mono Variable:style=Regular",
+      "Berkeley Mono:style=Bold",
       "DejaVu Sans:style=Book",
       "",
     ].join("\n"),
@@ -101,13 +102,18 @@ test("fc-list output maps aliases and comma lists", () => {
   );
   assert.ok(styles.has("GT America\tThin"));
   assert.ok(styles.has("GT America\tBold Italic"));
-  assert.ok(styles.has("Berkeley Mono\tRegular"));
+  assert.ok(styles.has("Berkeley Mono Variable\tRegular"));
+  assert.ok(!styles.has("Berkeley Mono\tBold"));
   assert.ok(![...styles].some((s) => s.startsWith("DejaVu")));
 });
 
 test("missing font files lists only unregistered styles", () => {
-  const registered = new Set(["GT America\tThin", "Berkeley Mono\tOblique"]);
-  const missing = missingFontFiles(["GT America", "Berkeley Mono"], catalog.fonts, registered);
+  const registered = new Set(["GT America\tThin", "Berkeley Mono Variable\tOblique"]);
+  const missing = missingFontFiles(
+    ["GT America", "Berkeley Mono Variable"],
+    catalog.fonts,
+    registered,
+  );
   assert.equal(missing.length, 9);
   assert.ok(missing.every((m) => m.family === "GT America" && m.file.style !== "Thin"));
 });

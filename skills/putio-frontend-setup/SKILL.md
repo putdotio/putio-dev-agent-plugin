@@ -70,8 +70,10 @@ owner.
 - **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
   variable from `static.put.io`. `converge` verifies each download against its
   pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or
-  `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, so
-  only one family registers. Files that the `putio-ios` and `putio-android`
+  `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, and
+  requires the exact families `GT America` and `Berkeley Mono Variable`: Paper
+  font tokens name one family, and Chromium finds the variable file only by that
+  name. Files that the `putio-ios` and `putio-android`
   brand-font manifests also pin carry the same sha256.
 - **MCPs:** Paper, Notion, Sentry, Slack, Intercom, PostHog, and Mobbin on both
   profiles,
