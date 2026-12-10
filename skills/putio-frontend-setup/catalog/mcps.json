@@ -1,7 +1,7 @@
 {
   "Paper": {
     "match": "paper",
-    "probe": "Paper list_resources returns teamName put.io"
+    "probe": "Paper's list-resources call returns team put.io"
   },
   "Notion": {
     "match": "notion",
