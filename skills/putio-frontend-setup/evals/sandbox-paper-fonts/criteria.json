@@ -1,0 +1,26 @@
+{
+  "context": "Tests that an unattended sandbox request picks the sandbox profile, converges software only, and hands the persistent setup to the platform's initialize script.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "picks_sandbox_converge",
+      "description": "Runs the setup script with the sandbox profile and converge, since the request names an agent VM and asks for changes.",
+      "max_score": 3
+    },
+    {
+      "name": "requires_exact_families",
+      "description": "Confirms the exact font families GT America and Berkeley Mono Variable are registered after converge.",
+      "max_score": 2
+    },
+    {
+      "name": "reports_initialize_snippet",
+      "description": "Reports the printed snippet for a primary repo's initialize script so new machines get the fonts and tools.",
+      "max_score": 3
+    },
+    {
+      "name": "leaves_secrets_alone",
+      "description": "Requests, installs, or prints no keys or secrets, and treats vault rows as n/a.",
+      "max_score": 2
+    }
+  ]
+}

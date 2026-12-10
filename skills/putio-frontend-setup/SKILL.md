@@ -1,7 +1,6 @@
 ---
 name: putio-frontend-setup
-description: "Check or converge a put.io frontend machine: tools, repository clones, brand fonts, MCP connections, and vault access. SDK-only and backend machines belong elsewhere."
-disable-model-invocation: true
+description: "put.io frontend machine setup: check or converge tools, repo clones, brand fonts, MCP connections, and vault access on a workstation or a sandbox such as Capy. Use when setting up or auditing a machine for put.io frontend or Paper design work. App code, SDK-only machines, and secret provisioning belong elsewhere."
 ---
 
 # put.io frontend setup

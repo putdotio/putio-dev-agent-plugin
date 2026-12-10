@@ -2,5 +2,3 @@ interface:
   display_name: "put.io frontend setup"
   short_description: "Check or converge a put.io frontend machine"
   default_prompt: "Use $putio-frontend-setup to check this machine."
-policy:
-  allow_implicit_invocation: false

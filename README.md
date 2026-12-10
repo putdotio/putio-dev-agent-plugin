@@ -15,7 +15,7 @@
 | [`putio-frontend-dev`](skills/putio-frontend-dev/SKILL.md)       | End-user apps, shared frontend packages, test harnesses, and frontend delivery. |
 | [`putio-sdk-dev`](skills/putio-sdk-dev/SKILL.md)                 | Typed API clients and SDK packages.                                             |
 | [`putio-frontend-triage`](skills/putio-frontend-triage/SKILL.md) | Routing frontend bug reports, Sentry alerts, and QA findings.                   |
-| [`putio-frontend-setup`](skills/putio-frontend-setup/SKILL.md)   | Run by hand: check or converge a workstation or sandbox for frontend work.      |
+| [`putio-frontend-setup`](skills/putio-frontend-setup/SKILL.md)   | Checking or converging a workstation or sandbox for frontend work.              |
 
 ## Install
 
