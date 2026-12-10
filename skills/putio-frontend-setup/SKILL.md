@@ -1,0 +1,90 @@
+---
+name: putio-frontend-setup
+description: "put.io frontend machine setup: check or converge tools, repo clones, brand fonts, MCP connections, and vault access on a workstation or a sandbox such as Capy. Use when setting up or auditing a machine for put.io frontend or Paper design work. App code, SDK-only machines, and secret provisioning belong elsewhere."
+---
+
+# put.io frontend setup
+
+Brings a macOS or Linux machine to the put.io frontend layout. Repos pin Node,
+pnpm, and platform toolchains in their own mise config or version files.
+
+## Profiles
+
+The user names the profile. Ask when the request does not name one.
+
+- `workstation`: a person's machine with supervised agents. Software plus vault
+  access (age identity, sops decrypt).
+- `sandbox`: an unattended agent machine, such as a Capy VM run from Slack or
+  automations. Software only; the GitHub auth and vault rows show `n/a`.
+
+Profiles select software. Access is provisioned by a human, never by this
+skill. On a `sandbox`, never request, install, or print secrets.
+
+Each profile is a catalog in [`catalog/`](./catalog): tools, fonts, MCPs, and
+human steps. Items outside the chosen profile show `n/a`.
+
+## Verbs
+
+- `check` (default) is read-only.
+- `converge` installs missing software (tools, fonts, clones) and is
+  idempotent: a second run changes nothing. Run it only when the user asked.
+  On `sandbox` it also prints a shell snippet for the machine's persistent
+  setup hook (Capy: the `initialize` script of a primary repo), since sandbox
+  machines are short-lived.
+
+```bash
+node scripts/setup.ts <workstation|sandbox> [check|converge]
+```
+
+Run it from this skill's directory with Node 24 or later. Without Node, use
+`mise x node@24 -- node scripts/setup.ts …`.
+
+It prints one table of `item`, `status`, and `fix`. Statuses: `ok`, `missing`
+(converge fixes it), `unprovisioned` (a human grants access), `manual`, and
+`n/a`. It exits non-zero while any row is `missing` or `unprovisioned`.
+
+## Steps
+
+1. Run the script with the named profile and verb.
+2. Resolve every `manual` row that starts with `agent:`. Find the put.io
+   connection in this harness's MCP list or its gateway (such as executor),
+   then make the read-only call the row names.
+3. Report the final table with each `agent:` row set to `ok` or `missing`. Hand
+   the `human:` and `unprovisioned` rows to the user.
+
+Done when every row is `ok` or `n/a`, or each remaining row names its fix and
+owner.
+
+## What it checks
+
+- **Tools:** `mise`, then the profile's tools through `mise use -g`. On
+  `workstation`, `gh` is signed in as an active `putdotio` organization member,
+  and that account also uploads PR media. On `sandbox`, git and `gh` go through
+  the platform's GitHub proxy, so the machine holds no GitHub token.
+- **Repos:** every entry of the frontend registry (`repos.json` from
+  `putdotio/putio-dev-agent-plugin` on `main`; set `PUTIO_REPOS_JSON` to use a
+  local file). On `workstation`, each is cloned at its canonical path and
+  private entries are reachable. On `sandbox`, the platform clones the repos
+  (Capy: its project config), so the check is `git ls-remote` access only.
+- **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
+  variable from `static.put.io`. `converge` verifies each download against its
+  pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or
+  `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, and
+  requires the exact families `GT America` and `Berkeley Mono Variable`: Paper
+  font tokens name one family, and Chromium finds the variable file only by that
+  name. Files that the `putio-ios` and `putio-android`
+  brand-font manifests also pin carry the same sha256.
+- **MCPs:** Paper, Notion, Sentry, Slack, Intercom, PostHog, and Mobbin on both
+  profiles,
+  each proven by one read-only call. Paper renders only Google Fonts and
+  installed fonts.
+- **Vault (`workstation`):** an age identity exists, and `sops` decrypts at
+  least one `putio-frontend-vault` payload. Plaintext goes to `/dev/null`.
+
+Font binaries are licensed: they stay on the machine, outside every repository.
+
+## Clones and worktrees
+
+Agent worktrees live in the coding harness's worktree folder, outside the
+canonical checkouts. Run `mise trust` in every new clone or worktree that has a
+mise config before running its commands.

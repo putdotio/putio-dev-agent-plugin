@@ -9,12 +9,16 @@
   "scripts": {
     "lint:actions": "github-actionlint .github/workflows/*.yml",
     "markdown:check": "oxfmt --check \"**/*.md\"",
-    "verify": "pnpm run lint:actions && pnpm run markdown:check && pnpm run plugin:check",
-    "plugin:check": "plugincheck"
+    "verify": "pnpm run lint:actions && pnpm run markdown:check && pnpm run plugin:check && pnpm run typecheck && pnpm run test",
+    "plugin:check": "plugincheck",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"skills/*/scripts/**/*.test.ts\""
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@uinaf/agent-plugin-stuff": "2.3.0",
     "github-actionlint": "1.7.12",
-    "oxfmt": "0.82.0"
+    "oxfmt": "0.82.0",
+    "typescript": "7.0.2"
   }
 }

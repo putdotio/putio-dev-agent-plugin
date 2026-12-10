@@ -1,0 +1,30 @@
+{
+  "Paper": {
+    "match": "paper",
+    "probe": "Paper's list-resources call returns team put.io"
+  },
+  "Notion": {
+    "match": "notion",
+    "probe": "a read-only Notion call returns put.io data"
+  },
+  "Sentry": {
+    "match": "sentry",
+    "probe": "a read-only Sentry call returns put.io data"
+  },
+  "Slack": {
+    "match": "slack",
+    "probe": "a read-only Slack call returns put.io data"
+  },
+  "Intercom": {
+    "match": "intercom",
+    "probe": "a read-only Intercom call returns put.io data"
+  },
+  "PostHog": {
+    "match": "posthog",
+    "probe": "a read-only PostHog call returns put.io data"
+  },
+  "Mobbin": {
+    "match": "mobbin",
+    "probe": "a read-only Mobbin search returns results"
+  }
+}
