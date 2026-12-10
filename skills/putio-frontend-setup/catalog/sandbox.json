@@ -1,13 +1,27 @@
 {
-  "tools": ["gh", "jq"],
+  "tools": [
+    "gh",
+    "jq"
+  ],
   "github": {
     "auth": "proxy",
     "orgMember": null
   },
   "repos": "reach",
   "initializeSnippet": true,
-  "fonts": ["GT America", "Berkeley Mono"],
-  "mcps": ["Paper", "Notion", "Sentry", "Slack", "Intercom"],
+  "fonts": [
+    "GT America",
+    "Berkeley Mono"
+  ],
+  "mcps": [
+    "Paper",
+    "Notion",
+    "Sentry",
+    "Slack",
+    "Intercom",
+    "PostHog",
+    "Mobbin"
+  ],
   "access": [],
   "human": []
 }

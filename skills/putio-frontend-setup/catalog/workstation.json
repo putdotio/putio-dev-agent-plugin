@@ -1,14 +1,33 @@
 {
-  "tools": ["gh", "jq", "age", "sops"],
+  "tools": [
+    "gh",
+    "jq",
+    "age",
+    "sops"
+  ],
   "github": {
     "auth": "gh",
     "orgMember": "putdotio"
   },
   "repos": "clone",
   "initializeSnippet": false,
-  "fonts": ["GT America", "Berkeley Mono"],
-  "mcps": ["Paper", "Notion", "Sentry", "Slack", "Intercom"],
-  "access": ["age identity", "vault decrypt"],
+  "fonts": [
+    "GT America",
+    "Berkeley Mono"
+  ],
+  "mcps": [
+    "Paper",
+    "Notion",
+    "Sentry",
+    "Slack",
+    "Intercom",
+    "PostHog",
+    "Mobbin"
+  ],
+  "access": [
+    "age identity",
+    "vault decrypt"
+  ],
   "human": [
     {
       "item": "Paper team invite",

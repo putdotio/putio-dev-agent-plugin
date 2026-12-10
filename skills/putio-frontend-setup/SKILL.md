@@ -73,7 +73,8 @@ owner.
   `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, so
   only one family registers. Files that the `putio-ios` and `putio-android`
   brand-font manifests also pin carry the same sha256.
-- **MCPs:** Paper, Notion, Sentry, Slack, and Intercom on both profiles,
+- **MCPs:** Paper, Notion, Sentry, Slack, Intercom, PostHog, and Mobbin on both
+  profiles,
   each proven by one read-only call. Paper renders only Google Fonts and
   installed fonts.
 - **Vault (`workstation`):** an age identity exists, and `sops` decrypts at

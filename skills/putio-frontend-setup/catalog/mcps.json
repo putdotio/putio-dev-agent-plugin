@@ -18,5 +18,13 @@
   "Intercom": {
     "match": "intercom",
     "probe": "a read-only Intercom call returns put.io data"
+  },
+  "PostHog": {
+    "match": "posthog",
+    "probe": "a read-only PostHog call returns put.io data"
+  },
+  "Mobbin": {
+    "match": "mobbin",
+    "probe": "a read-only Mobbin search returns results"
   }
 }
