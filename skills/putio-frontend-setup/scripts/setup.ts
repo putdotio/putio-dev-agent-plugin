@@ -231,7 +231,7 @@ export function initializeSnippet(profile: Profile, fonts: FontCatalog): string 
     "command -v mise >/dev/null || curl -fsSL https://mise.run | sh",
     'export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/mise/shims"',
     'missing=""',
-    `for tool in ${profile.tools.join(" ")}; do command -v "$tool" >/dev/null || missing="$missing $tool"; done`,
+    `for tool in ${profile.tools.join(" ")}; do "$tool" --version >/dev/null 2>&1 || missing="$missing $tool"; done`,
     '[ -z "$missing" ] || mise use -g $missing',
     "command -v fc-cache >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq fontconfig; }",
     'fonts="$HOME/.local/share/fonts/putio"',
@@ -468,14 +468,14 @@ export class Setup {
 
   async installFont(file: FontFile): Promise<string | null> {
     const url = `${this.catalog.fonts.baseUrl}/${file.path}`;
-    let response: Response;
+    let bytes: Uint8Array;
     try {
-      response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (!response.ok) return `GET ${url}: HTTP ${response.status}`;
+      bytes = new Uint8Array(await response.arrayBuffer());
     } catch (error) {
       return `GET ${url}: ${error instanceof Error ? error.message : String(error)}`;
     }
-    if (!response.ok) return `GET ${url}: HTTP ${response.status}`;
-    const bytes = new Uint8Array(await response.arrayBuffer());
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     if (sha256 !== file.sha256) return `${file.file}: sha256 ${sha256} does not match the pin`;
     if (!opentypeHeaderMatches(file.file, bytes)) return `${file.file}: unexpected OpenType header`;
