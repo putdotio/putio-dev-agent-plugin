@@ -1,0 +1,81 @@
+{
+  "baseUrl": "https://static.put.io/fonts",
+  "families": {
+    "GT America": {
+      "aliases": [],
+      "files": [
+        {
+          "file": "gt-america-standard-thin.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-thin.otf",
+          "sha256": "6b24c77c0a04f6580b47652f6d65fc297f4ca5d8dbbf0adf2978dfec1d55e9f2",
+          "style": "Thin"
+        },
+        {
+          "file": "gt-america-standard-light.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-light.otf",
+          "sha256": "2ef4bc806ec543074806d2e49643dd1aac191d08f5e7d8a35c5df7c0d802583f",
+          "style": "Light"
+        },
+        {
+          "file": "gt-america-standard-light-italic.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-light-italic.otf",
+          "sha256": "c9cdeace02ee8253409174429be4fe07676e3bc5afdf3efc4304713ed32e16d8",
+          "style": "Light Italic"
+        },
+        {
+          "file": "gt-america-standard-regular.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-regular.otf",
+          "sha256": "6b1eb2a461e5c827ac615bc8aca268ec6b67250d61fc87f100671aca3db82515",
+          "style": "Regular"
+        },
+        {
+          "file": "gt-america-standard-regular-italic.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-regular-italic.otf",
+          "sha256": "7e81000138621c53250aeec210f97792d6a12aacaf89ea9a34856e17f43f3593",
+          "style": "Regular Italic"
+        },
+        {
+          "file": "gt-america-standard-medium.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-medium.otf",
+          "sha256": "9938e387bbf094e02daf2f8f577f39537e2ff1133da5746be190c1ec4a43d73d",
+          "style": "Medium"
+        },
+        {
+          "file": "gt-america-standard-medium-italic.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-medium-italic.otf",
+          "sha256": "a77febc477f6f1d78cce2c1410dc8eb366e67d85b31f543a8943a2e079a8a74a",
+          "style": "Medium Italic"
+        },
+        {
+          "file": "gt-america-standard-bold.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-bold.otf",
+          "sha256": "988b273ddc1d85ad9d2065e40999611f477cc6c855062a2c1f2aa665bc6e6a8c",
+          "style": "Bold"
+        },
+        {
+          "file": "gt-america-standard-bold-italic.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-bold-italic.otf",
+          "sha256": "5a9727f19114f5c9aeafd236f71e40ada426a9e31995d6f1562ee2ee32eac547",
+          "style": "Bold Italic"
+        },
+        {
+          "file": "gt-america-standard-black.otf",
+          "path": "gt-america/desktop/otf/gt-america-standard-black.otf",
+          "sha256": "f7aac29fad864d90f2acd39169a39c75be12db5447a5f2f5024a1820ac325e9e",
+          "style": "Black"
+        }
+      ]
+    },
+    "Berkeley Mono": {
+      "aliases": ["Berkeley Mono Variable"],
+      "files": [
+        {
+          "file": "berkeley-mono-variable.ttf",
+          "path": "berkeley-mono/variable/ttf/berkeley-mono-variable.ttf",
+          "sha256": "d4c4b5e787dcdc45596a250a1269cf96949ef385d1da9fd7269e132a7bfba126",
+          "style": "*"
+        }
+      ]
+    }
+  }
+}

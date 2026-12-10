@@ -21,6 +21,8 @@ Contributor guidance for this public put.io skill catalog.
   visibility, topics, and mode.
 - Keep current commands and volatile implementation details with the repository
   that owns them. Link public upstream sources when a stable pointer is useful.
+- Write skill scripts in TypeScript that Node runs directly, using Node
+  built-ins only. `pnpm run verify` typechecks and tests them.
 - Keep `agents/openai.yaml` picker metadata aligned with `SKILL.md`.
 - Keep eval scenarios under `skills/<name>/evals/<scenario>/` as `task.md`
   plus `criteria.json`. Update an eval only when its scenario or acceptance

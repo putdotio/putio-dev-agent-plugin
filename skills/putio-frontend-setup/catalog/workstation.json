@@ -1,0 +1,11 @@
+{
+  "tools": ["gh", "jq", "age", "sops"],
+  "githubOrgMember": "putdotio",
+  "fonts": ["GT America", "Berkeley Mono"],
+  "mcps": ["Paper", "Notion", "Sentry", "Slack", "Intercom"],
+  "access": ["age identity", "vault decrypt"],
+  "human": [
+    { "item": "Paper team invite", "fix": "human: accept the put.io Paper team invite" },
+    { "item": "Paper local fonts", "fix": "human: allow local fonts for Paper in the browser" }
+  ]
+}

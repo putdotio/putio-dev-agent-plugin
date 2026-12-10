@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-setup
-description: "Check or fix a put.io frontend machine: tools, repository clones, brand fonts, and MCP connections. SDK-only and backend machines belong elsewhere."
+description: "Check or converge a put.io frontend machine: tools, repository clones, brand fonts, MCP connections, and vault access. SDK-only and backend machines belong elsewhere."
 disable-model-invocation: true
 ---
 
@@ -9,56 +9,70 @@ disable-model-invocation: true
 Brings a macOS or Linux machine to the put.io frontend layout. Repos pin Node,
 pnpm, and platform toolchains in their own mise config or version files.
 
-## Modes
+## Profiles
+
+The user names the profile. Ask when the request does not name one.
+
+- `workstation`: a person's machine with supervised agents. Software plus vault
+  access (age identity, sops decrypt).
+- `devbox`: an unattended agent machine, such as a Capy VM. Software only; the
+  vault rows show `n/a`.
+
+Profiles select software. Access is provisioned by a human, never by this
+skill. On a `devbox`, never request, install, or print secrets.
+
+Each profile is a catalog in [`catalog/`](./catalog): tools, fonts, MCPs, and
+human steps. Items outside the chosen profile show `n/a`.
+
+## Verbs
 
 - `check` (default) is read-only.
-- `fix` installs what is missing and is idempotent: a second run changes
-  nothing.
-
-Run the script from this skill's directory:
+- `converge` installs missing software (tools, fonts, clones) and is
+  idempotent: a second run changes nothing. Run it only when the user asked.
 
 ```bash
-scripts/setup.sh check
-scripts/setup.sh fix
+node scripts/setup.ts <workstation|devbox> [check|converge]
 ```
 
-It prints one table of `item`, `status` (`ok`, `missing`, `manual`), and `fix`,
-and exits non-zero while any row is `missing`. Run `fix` only when the user
-asked for it.
+Run it from this skill's directory with Node 24 or later. Without Node, use
+`mise x node@24 -- node scripts/setup.ts …`.
+
+It prints one table of `item`, `status`, and `fix`. Statuses: `ok`, `missing`
+(converge fixes it), `unprovisioned` (a human grants access), `manual`, and
+`n/a`. It exits non-zero while any row is `missing` or `unprovisioned`.
 
 ## Steps
 
-1. Run the script in the requested mode.
-2. Resolve every `manual` row that starts with `agent:`:
-   - List this harness's own MCP connections, including gateways such as
-     executor. Paper, Notion, Sentry, and Slack each need a put.io connection.
-   - Call Paper `list_resources`; the result's `teamName` is `put.io`.
+1. Run the script with the named profile and verb.
+2. Resolve every `manual` row that starts with `agent:`. Find the put.io
+   connection in this harness's MCP list or its gateway (such as executor),
+   then make the read-only call the row names.
 3. Report the final table with each `agent:` row set to `ok` or `missing`. Hand
-   the `human:` rows to the user.
+   the `human:` and `unprovisioned` rows to the user.
 
-Done when every row is `ok`, or each remaining row names its fix and owner.
+Done when every row is `ok` or `n/a`, or each remaining row names its fix and
+owner.
 
 ## What it checks
 
-- **Tools:** `mise`, then `gh`, `jq`, `age`, `sops`, and the `putio` CLI through
-  `mise use -g`. `gh` is signed in to an active `putdotio` organization member;
-  that account also uploads PR media. `age` and `sops` decrypt the local
-  secrets vault.
+- **Tools:** `mise`, then the profile's tools through `mise use -g`. `gh` is
+  signed in; on `workstation` it is an active `putdotio` organization member,
+  and that account also uploads PR media.
 - **Repos:** every entry of the frontend registry (`repos.json` from
   `putdotio/putio-dev-agent-plugin` on `main`; set `PUTIO_REPOS_JSON` to use a
   local file) is cloned at its canonical path, and private entries are
-  reachable. Private entries clone only for organization members.
+  reachable.
 - **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
-  variable from `static.put.io`. `fix` verifies each download against its pinned
-  sha256 and OpenType header, then installs to `~/Library/Fonts` or
+  variable from `static.put.io`. `converge` verifies each download against its
+  pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or
   `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, so
   only one family registers. Files that the `putio-ios` and `putio-android`
   brand-font manifests also pin carry the same sha256.
-- **MCPs:** the Paper remote MCP (`https://mcp.paper.design`) answers, and
-  Claude Code's `claude mcp list` shows Paper, Notion, Sentry, and Slack as
-  connected. Other harnesses get `agent:` rows.
-- **Human only:** the put.io Paper team invite, and the browser's local-font
-  permission for Paper. Paper renders only Google Fonts and installed fonts.
+- **MCPs:** Paper, Notion, Sentry, Slack, and Intercom on both profiles. The
+  Paper remote MCP endpoint answers. Paper renders only Google Fonts and
+  installed fonts.
+- **Vault (`workstation`):** an age identity exists, and `sops` decrypts at
+  least one `putio-frontend-vault` payload. Plaintext goes to `/dev/null`.
 
 Font binaries are licensed: they stay on the machine, outside every repository.
 
