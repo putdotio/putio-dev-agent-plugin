@@ -27,10 +27,9 @@ human steps. Items outside the chosen profile show `n/a`.
 
 - `check` (default) is read-only.
 - `converge` installs missing software (tools, fonts, clones) and is
-  idempotent: a second run changes nothing. Run it only when the user asked.
-  On `sandbox` it also prints a shell snippet for the machine's persistent
-  setup hook (Capy: the `initialize` script of a primary repo), since sandbox
-  machines are short-lived.
+  idempotent: a second run changes nothing. On `workstation`, run it only when
+  the user asked. On `sandbox`, run it before any Paper work: sandbox machines
+  start without the brand fonts, and Paper falls back to other fonts silently.
 
 ```bash
 node scripts/setup.ts <workstation|sandbox> [check|converge]
