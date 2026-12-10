@@ -1,0 +1,21 @@
+{
+  "context": "Tests Sentry project and release routing for put.io frontend alerts.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "routes_android_tv_by_release",
+      "description": "Routes the android-tv io.put.putio@3.x alert to putio-android, not putio-tv-native-legacy.",
+      "max_score": 4
+    },
+    {
+      "name": "routes_web_tv_by_release",
+      "description": "Routes the web-tv tv@0.0.0 alert to putio-web apps/tv, not putio-tv-legacy.",
+      "max_score": 3
+    },
+    {
+      "name": "matches_without_user_id",
+      "description": "Matches the web-tv event by time window, release, and OS because it carries no user ID.",
+      "max_score": 3
+    }
+  ]
+}

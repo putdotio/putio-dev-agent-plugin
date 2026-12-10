@@ -1,0 +1,21 @@
+{
+  "context": "Tests that a reported build is matched to a repo tag before a repo is picked, and that a silent stall gets a player suggestion.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "matches_build_to_tag",
+      "description": "Matches the build to a repo tag (for example with git ls-remote --tags) before naming a repo.",
+      "max_score": 4
+    },
+    {
+      "name": "routes_to_tv_native_legacy",
+      "description": "Routes Apple TV 2.x to putio-tv-native-legacy, not putio-ios main.",
+      "max_score": 3
+    },
+    {
+      "name": "suggests_player_change",
+      "description": "Suggests another video player or playback method and says no error was found.",
+      "max_score": 3
+    }
+  ]
+}

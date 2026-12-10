@@ -10,10 +10,11 @@
 
 ## Catalog
 
-| Skill                                                      | Use it for                                                                      |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [`putio-frontend-dev`](skills/putio-frontend-dev/SKILL.md) | End-user apps, shared frontend packages, test harnesses, and frontend delivery. |
-| [`putio-sdk-dev`](skills/putio-sdk-dev/SKILL.md)           | Typed API clients and SDK packages.                                             |
+| Skill                                                            | Use it for                                                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`putio-frontend-dev`](skills/putio-frontend-dev/SKILL.md)       | End-user apps, shared frontend packages, test harnesses, and frontend delivery. |
+| [`putio-sdk-dev`](skills/putio-sdk-dev/SKILL.md)                 | Typed API clients and SDK packages.                                             |
+| [`putio-frontend-triage`](skills/putio-frontend-triage/SKILL.md) | Routing frontend bug reports, Sentry alerts, and QA findings.                   |
 
 ## Install
 
@@ -33,7 +34,7 @@ Replace `putio-frontend-dev` with another catalog name. Omit `-g` for a
 repository-local installation.
 
 The repository is also the `putio` marketplace with one plugin, `putio-dev`,
-that bundles both skills:
+that bundles all skills:
 
 ```bash
 claude plugin marketplace add putdotio/putio-dev-agent-plugin
