@@ -235,9 +235,11 @@ export function initializeSnippet(profile: Profile, fonts: FontCatalog): string 
   return [
     "set -euo pipefail",
     "command -v mise >/dev/null || curl -fsSL https://mise.run | sh",
-    'export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"',
-    `mise use -g ${profile.tools.join(" ")}`,
-    "command -v fc-cache >/dev/null || sudo apt-get install -y fontconfig",
+    'export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/mise/shims"',
+    'missing=""',
+    `for tool in ${profile.tools.join(" ")}; do command -v "$tool" >/dev/null || missing="$missing $tool"; done`,
+    '[ -z "$missing" ] || mise use -g $missing',
+    "command -v fc-cache >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq fontconfig; }",
     'fonts="$HOME/.local/share/fonts/putio"',
     'mkdir -p "$fonts"',
     "font() {",
@@ -662,7 +664,7 @@ async function main(): Promise<void> {
     process.env.MISE_DATA_DIR ?? join(homedir(), ".local", "share", "mise"),
     "shims",
   );
-  process.env.PATH = `${miseShims}${delimiter}${process.env.PATH ?? ""}`;
+  process.env.PATH = `${process.env.PATH ?? ""}${delimiter}${miseShims}`;
   const catalog = loadCatalog(join(dirname(fileURLToPath(import.meta.url)), "..", "catalog"));
   process.exit(await new Setup(catalog, args.profile, args.verb).run());
 }

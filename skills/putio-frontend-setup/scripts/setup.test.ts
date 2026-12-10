@@ -152,6 +152,9 @@ test("initialize snippet pins every font file and installs the tools", () => {
       assert.ok(
         snippet.includes(`${file.file} ${catalog.fonts.baseUrl}/${file.path} ${file.sha256}`),
       );
-  assert.ok(snippet.includes(`mise use -g ${sandbox.tools.join(" ")}`));
+  assert.ok(snippet.includes(`for tool in ${sandbox.tools.join(" ")}; do`));
+  assert.ok(snippet.includes('[ -z "$missing" ] || mise use -g $missing'));
+  assert.ok(!snippet.includes(`mise use -g ${sandbox.tools.join(" ")}`));
+  assert.ok(snippet.includes("apt-get update"));
   assert.ok(!/\b(age|sops)\b/.test(snippet));
 });
