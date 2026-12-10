@@ -1,27 +1,22 @@
 {
   "Paper": {
     "match": "paper",
-    "endpoint": "https://mcp.paper.design",
     "probe": "Paper list_resources returns teamName put.io"
   },
   "Notion": {
     "match": "notion",
-    "endpoint": null,
     "probe": "a read-only Notion call returns put.io data"
   },
   "Sentry": {
     "match": "sentry",
-    "endpoint": null,
     "probe": "a read-only Sentry call returns put.io data"
   },
   "Slack": {
     "match": "slack",
-    "endpoint": null,
     "probe": "a read-only Slack call returns put.io data"
   },
   "Intercom": {
     "match": "intercom",
-    "endpoint": null,
     "probe": "a read-only Intercom call returns put.io data"
   }
 }

@@ -30,8 +30,8 @@ human steps. Items outside the chosen profile show `n/a`.
 - `converge` installs missing software (tools, fonts, clones) and is
   idempotent: a second run changes nothing. Run it only when the user asked.
   On `sandbox` it also prints a shell snippet for the machine's persistent
-  setup hook (Capy's `initialize` script), since sandbox machines are
-  short-lived.
+  setup hook (Capy: the `initialize` script of a primary repo), since sandbox
+  machines are short-lived.
 
 ```bash
 node scripts/setup.ts <workstation|sandbox> [check|converge]
@@ -73,8 +73,8 @@ owner.
   `~/.local/share/fonts/putio`. It installs one Berkeley Mono file, the TTF, so
   only one family registers. Files that the `putio-ios` and `putio-android`
   brand-font manifests also pin carry the same sha256.
-- **MCPs:** Paper, Notion, Sentry, Slack, and Intercom on both profiles. The
-  Paper remote MCP endpoint answers. Paper renders only Google Fonts and
+- **MCPs:** Paper, Notion, Sentry, Slack, and Intercom on both profiles,
+  each proven by one read-only call. Paper renders only Google Fonts and
   installed fonts.
 - **Vault (`workstation`):** an age identity exists, and `sops` decrypts at
   least one `putio-frontend-vault` payload. Plaintext goes to `/dev/null`.

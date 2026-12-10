@@ -24,7 +24,7 @@ export type Verb = "check" | "converge";
 export type FontFile = { file: string; path: string; sha256: string; style: string };
 export type FontFamily = { aliases: string[]; files: FontFile[] };
 export type FontCatalog = { baseUrl: string; families: Record<string, FontFamily> };
-export type Mcp = { match: string; endpoint: string | null; probe: string };
+export type Mcp = { match: string; probe: string };
 export type HumanItem = { item: string; fix: string };
 export type Profile = {
   tools: string[];
@@ -103,7 +103,6 @@ export function parseMcps(value: unknown): Record<string, Mcp> {
     const mcp = record(raw, `mcps.${name}`);
     mcps[name] = {
       match: text(mcp.match, `mcps.${name}.match`),
-      endpoint: nullableText(mcp.endpoint, `mcps.${name}.endpoint`),
       probe: text(mcp.probe, `mcps.${name}.probe`),
     };
   }
@@ -539,20 +538,6 @@ export class Setup {
       }
       const mcp = this.catalog.mcps[name];
       if (!mcp) continue;
-      if (mcp.endpoint) {
-        const status = await fetch(mcp.endpoint, { signal: AbortSignal.timeout(10_000) }).then(
-          (r) => r.status,
-          () => 0,
-        );
-        if (status === 401 || status === 403 || (status >= 200 && status < 300))
-          this.row(`mcp ${name} endpoint`, "ok");
-        else
-          this.row(
-            `mcp ${name} endpoint`,
-            "missing",
-            `check network access to ${mcp.endpoint} (HTTP ${status})`,
-          );
-      }
       const lines = listed.split("\n").filter((l) => l.toLowerCase().includes(mcp.match));
       if (lines.some((l) => l.includes("Connected")))
         this.row(`mcp ${name}`, "manual", `agent: ${mcp.probe}`);
@@ -652,7 +637,7 @@ export class Setup {
     console.log(formatTable(this.rows));
     if (this.verb === "converge" && this.profile.initializeSnippet) {
       console.log(
-        "\nAdd to the Capy initialize script so every new machine gets the tools and fonts:\n",
+        "\nAdd to the initialize script of a repo the sandbox clones at start (Capy: a primary repo), so every new machine gets the tools and fonts:\n",
       );
       console.log(initializeSnippet(this.profile, this.catalog.fonts));
     }
