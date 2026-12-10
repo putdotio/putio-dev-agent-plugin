@@ -30,7 +30,6 @@ export type Profile = {
   tools: string[];
   github: { auth: "gh" | "proxy"; orgMember: string | null };
   repos: "clone" | "reach";
-  initializeSnippet: boolean;
   fonts: string[];
   mcps: string[];
   access: string[];
@@ -108,11 +107,6 @@ export function parseMcps(value: unknown): Record<string, Mcp> {
   return mcps;
 }
 
-function flag(value: unknown, at: string): boolean {
-  if (typeof value !== "boolean") throw new CatalogError(`${at}: expected a boolean`);
-  return value;
-}
-
 function reposMode(value: unknown, at: string): Profile["repos"] {
   if (value !== "clone" && value !== "reach")
     throw new CatalogError(`${at}: expected clone or reach`);
@@ -137,7 +131,6 @@ export function parseProfile(
     tools: list(root.tools, `${name}.tools`, text),
     github: parseGithub(root.github, `${name}.github`),
     repos: reposMode(root.repos, `${name}.repos`),
-    initializeSnippet: flag(root.initializeSnippet, `${name}.initializeSnippet`),
     fonts: list(root.fonts, `${name}.fonts`, text),
     mcps: list(root.mcps, `${name}.mcps`, text),
     access: list(root.access, `${name}.access`, text),
@@ -222,31 +215,6 @@ export function opentypeHeaderMatches(file: string, bytes: Uint8Array): boolean 
     (file.endsWith(".otf") && magic === "4f54544f") ||
     (file.endsWith(".ttf") && magic === "00010000")
   );
-}
-
-export function initializeSnippet(profile: Profile, fonts: FontCatalog): string {
-  const files = profile.fonts.flatMap((family) => fonts.families[family]?.files ?? []);
-  return [
-    "set -euo pipefail",
-    "command -v mise >/dev/null || curl -fsSL https://mise.run | sh",
-    'export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/mise/shims"',
-    'missing=""',
-    `for tool in ${profile.tools.join(" ")}; do "$tool" --version >/dev/null 2>&1 || missing="$missing $tool"; done`,
-    '[ -z "$missing" ] || mise use -g $missing',
-    "command -v fc-cache >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq fontconfig; }",
-    'fonts="$HOME/.local/share/fonts/putio"',
-    'mkdir -p "$fonts"',
-    "font() {",
-    '  if [ -f "$fonts/$1" ] && echo "$3  $fonts/$1" | sha256sum -c --status; then return; fi',
-    '  tmp="$(mktemp)"',
-    '  curl -fsSL "$2" -o "$tmp"',
-    '  echo "$3  $tmp" | sha256sum -c --status',
-    '  install -m 0644 "$tmp" "$fonts/$1"',
-    '  rm -f "$tmp"',
-    "}",
-    ...files.map((f) => `font ${f.file} ${fonts.baseUrl}/${f.path} ${f.sha256}`),
-    'fc-cache -f "$fonts"',
-  ].join("\n");
 }
 
 export function formatTable(rows: Row[]): string {
@@ -631,12 +599,6 @@ export class Setup {
     }
     console.log(`profile ${this.profileName}, ${this.verb}`);
     console.log(formatTable(this.rows));
-    if (this.verb === "converge" && this.profile.initializeSnippet) {
-      console.log(
-        "\nAdd to the initialize script of a repo the sandbox clones at start (Capy: a primary repo), so every new machine gets the tools and fonts:\n",
-      );
-      console.log(initializeSnippet(this.profile, this.catalog.fonts));
-    }
     return this.rows.some((r) => r.status === "missing" || r.status === "unprovisioned") ? 1 : 0;
   }
 }

@@ -4,7 +4,6 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   formatTable,
-  initializeSnippet,
   loadCatalog,
   missingFontFiles,
   opentypeHeaderMatches,
@@ -41,7 +40,6 @@ test("profile rejects an unknown font family", () => {
           tools: [],
           github: { auth: "proxy", orgMember: null },
           repos: "clone",
-          initializeSnippet: false,
           fonts: ["Comic Sans"],
           mcps: [],
           access: [],
@@ -63,7 +61,6 @@ test("profile rejects an unknown access item", () => {
           tools: [],
           github: { auth: "proxy", orgMember: null },
           repos: "clone",
-          initializeSnippet: false,
           fonts: [],
           mcps: [],
           access: ["root shell"],
@@ -147,21 +144,4 @@ test("sandbox checks repo access through git and leaves clones to the platform",
   assert.equal(catalog.profiles.sandbox?.repos, "reach");
   assert.equal(catalog.profiles.workstation?.repos, "clone");
   assert.equal(catalog.profiles.workstation?.github.auth, "gh");
-});
-
-test("initialize snippet pins every font file and installs the tools", () => {
-  const sandbox = catalog.profiles.sandbox;
-  assert.ok(sandbox);
-  const snippet = initializeSnippet(sandbox, catalog.fonts);
-  for (const family of sandbox.fonts)
-    for (const file of catalog.fonts.families[family]?.files ?? [])
-      assert.ok(
-        snippet.includes(`${file.file} ${catalog.fonts.baseUrl}/${file.path} ${file.sha256}`),
-      );
-  assert.ok(snippet.includes(`for tool in ${sandbox.tools.join(" ")}; do`));
-  assert.ok(snippet.includes('[ -z "$missing" ] || mise use -g $missing'));
-  assert.ok(!snippet.includes(`mise use -g ${sandbox.tools.join(" ")}`));
-  assert.ok(snippet.includes('"$tool" --version >/dev/null 2>&1 || missing='));
-  assert.ok(snippet.includes("apt-get update"));
-  assert.ok(!/\b(age|sops)\b/.test(snippet));
 });
