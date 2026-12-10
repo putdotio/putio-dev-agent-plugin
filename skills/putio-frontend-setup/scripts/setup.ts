@@ -290,6 +290,10 @@ function have(cmd: string): boolean {
   });
 }
 
+function usable(cmd: string): boolean {
+  return have(cmd) && run(cmd, ["--version"], { timeout: 20_000 }).code === 0;
+}
+
 function expandHome(path: string): string {
   return path.replace(/^~(?=\/|$)/, homedir());
 }
@@ -322,14 +326,14 @@ export class Setup {
   }
 
   tools(): void {
-    if (have("mise")) this.row("tool mise", "ok");
+    if (usable("mise")) this.row("tool mise", "ok");
     else
       this.row("tool mise", "missing", "install mise: https://mise.jdx.dev/getting-started.html");
     const install = `mise use -g ${this.profile.tools.join(" ")}`;
-    let missing = this.profile.tools.filter((t) => !have(t));
+    let missing = this.profile.tools.filter((t) => !usable(t));
     if (missing.length > 0 && this.verb === "converge" && have("mise")) {
       run("mise", ["use", "-g", ...missing], { stdio: ["ignore", "inherit", "inherit"] });
-      missing = this.profile.tools.filter((t) => !have(t));
+      missing = this.profile.tools.filter((t) => !usable(t));
     }
     for (const tool of this.union((p) => p.tools)) {
       if (!this.profile.tools.includes(tool)) this.row(`tool ${tool}`, "n/a");
@@ -469,7 +473,12 @@ export class Setup {
 
   async installFont(file: FontFile): Promise<string | null> {
     const url = `${this.catalog.fonts.baseUrl}/${file.path}`;
-    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    let response: Response;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    } catch (error) {
+      return `GET ${url}: ${error instanceof Error ? error.message : String(error)}`;
+    }
     if (!response.ok) return `GET ${url}: HTTP ${response.status}`;
     const bytes = new Uint8Array(await response.arrayBuffer());
     const sha256 = createHash("sha256").update(bytes).digest("hex");
@@ -595,7 +604,7 @@ export class Setup {
           this.row(
             item,
             "unprovisioned",
-            "human: mise run identity-init in putio-frontend-vault, then send the public key to a vault admin",
+            "human: follow the putio-frontend-vault README to create an identity and request access",
           );
         continue;
       }
