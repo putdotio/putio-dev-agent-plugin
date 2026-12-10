@@ -1,0 +1,4 @@
+interface:
+  display_name: "put.io frontend triage"
+  short_description: "Route put.io frontend bug reports and Sentry alerts"
+  default_prompt: "Use $putio-frontend-triage to route this put.io frontend bug report."
