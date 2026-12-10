@@ -6,9 +6,11 @@ Contributor guidance for this public put.io skill catalog.
   needs to act, plus links. Detail, templates, and examples live in the put.io
   Notion Frontend hub; add to `skills/<name>/references/` only when it changes
   agent decisions.
-- Skill frontmatter has `name` and `description` only. Descriptions must name
-  the put.io target, the requests that activate the skill, and the nearest
-  work that does not belong to it.
+- Skill frontmatter has `name` and `description`, plus
+  `disable-model-invocation: true` for user-invoked skills. Descriptions must
+  name the put.io target, the requests that activate the skill, and the
+  nearest work that does not belong to it. A user-invoked skill sets
+  `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
 - Put routing and shared constraints in `SKILL.md` and conditional procedures
   in focused references.
 - Keep each skill package standalone. Do not require or sequence against a
