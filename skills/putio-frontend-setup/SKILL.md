@@ -15,11 +15,11 @@ The user names the profile. Ask when the request does not name one.
 
 - `workstation`: a person's machine with supervised agents. Software plus vault
   access (age identity, sops decrypt).
-- `devbox`: an unattended agent machine, such as a Capy VM. Software only; the
-  vault rows show `n/a`.
+- `sandbox`: an unattended agent machine, such as a Capy VM run from Slack or
+  automations. Software only; the GitHub auth and vault rows show `n/a`.
 
 Profiles select software. Access is provisioned by a human, never by this
-skill. On a `devbox`, never request, install, or print secrets.
+skill. On a `sandbox`, never request, install, or print secrets.
 
 Each profile is a catalog in [`catalog/`](./catalog): tools, fonts, MCPs, and
 human steps. Items outside the chosen profile show `n/a`.
@@ -29,9 +29,12 @@ human steps. Items outside the chosen profile show `n/a`.
 - `check` (default) is read-only.
 - `converge` installs missing software (tools, fonts, clones) and is
   idempotent: a second run changes nothing. Run it only when the user asked.
+  On `sandbox` it also prints a shell snippet for the machine's persistent
+  setup hook (Capy's `initialize` script), since sandbox machines are
+  short-lived.
 
 ```bash
-node scripts/setup.ts <workstation|devbox> [check|converge]
+node scripts/setup.ts <workstation|sandbox> [check|converge]
 ```
 
 Run it from this skill's directory with Node 24 or later. Without Node, use
@@ -55,13 +58,15 @@ owner.
 
 ## What it checks
 
-- **Tools:** `mise`, then the profile's tools through `mise use -g`. `gh` is
-  signed in; on `workstation` it is an active `putdotio` organization member,
-  and that account also uploads PR media.
+- **Tools:** `mise`, then the profile's tools through `mise use -g`. On
+  `workstation`, `gh` is signed in as an active `putdotio` organization member,
+  and that account also uploads PR media. On `sandbox`, git and `gh` go through
+  the platform's GitHub proxy, so the machine holds no GitHub token.
 - **Repos:** every entry of the frontend registry (`repos.json` from
   `putdotio/putio-dev-agent-plugin` on `main`; set `PUTIO_REPOS_JSON` to use a
-  local file) is cloned at its canonical path, and private entries are
-  reachable.
+  local file). On `workstation`, each is cloned at its canonical path and
+  private entries are reachable. On `sandbox`, the platform clones the repos
+  (Capy: its project config), so the check is `git ls-remote` access only.
 - **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
   variable from `static.put.io`. `converge` verifies each download against its
   pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or

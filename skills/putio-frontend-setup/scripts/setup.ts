@@ -28,7 +28,9 @@ export type Mcp = { match: string; endpoint: string | null; probe: string };
 export type HumanItem = { item: string; fix: string };
 export type Profile = {
   tools: string[];
-  githubOrgMember: string | null;
+  github: { auth: "gh" | "proxy"; orgMember: string | null };
+  repos: "clone" | "reach";
+  initializeSnippet: boolean;
   fonts: string[];
   mcps: string[];
   access: string[];
@@ -42,7 +44,7 @@ export type Catalog = {
 export type RepoEntry = { name: string; repo: string; path: string; visibility: string };
 
 const ACCESS_ITEMS = ["age identity", "vault decrypt"];
-const PROFILE_NAMES = ["workstation", "devbox"];
+const PROFILE_NAMES = ["workstation", "sandbox"];
 const REGISTRY_URL =
   "https://raw.githubusercontent.com/putdotio/putio-dev-agent-plugin/main/skills/putio-frontend-dev/repos.json";
 const VAULT_REPO = "putdotio/putio-frontend-vault";
@@ -108,6 +110,24 @@ export function parseMcps(value: unknown): Record<string, Mcp> {
   return mcps;
 }
 
+function flag(value: unknown, at: string): boolean {
+  if (typeof value !== "boolean") throw new CatalogError(`${at}: expected a boolean`);
+  return value;
+}
+
+function reposMode(value: unknown, at: string): Profile["repos"] {
+  if (value !== "clone" && value !== "reach")
+    throw new CatalogError(`${at}: expected clone or reach`);
+  return value;
+}
+
+function parseGithub(value: unknown, at: string): Profile["github"] {
+  const github = record(value, at);
+  const auth = github.auth;
+  if (auth !== "gh" && auth !== "proxy") throw new CatalogError(`${at}.auth: expected gh or proxy`);
+  return { auth, orgMember: nullableText(github.orgMember, `${at}.orgMember`) };
+}
+
 export function parseProfile(
   value: unknown,
   name: string,
@@ -117,7 +137,9 @@ export function parseProfile(
   const root = record(value, name);
   const profile: Profile = {
     tools: list(root.tools, `${name}.tools`, text),
-    githubOrgMember: nullableText(root.githubOrgMember, `${name}.githubOrgMember`),
+    github: parseGithub(root.github, `${name}.github`),
+    repos: reposMode(root.repos, `${name}.repos`),
+    initializeSnippet: flag(root.initializeSnippet, `${name}.initializeSnippet`),
     fonts: list(root.fonts, `${name}.fonts`, text),
     mcps: list(root.mcps, `${name}.mcps`, text),
     access: list(root.access, `${name}.access`, text),
@@ -209,6 +231,29 @@ export function opentypeHeaderMatches(file: string, bytes: Uint8Array): boolean 
   );
 }
 
+export function initializeSnippet(profile: Profile, fonts: FontCatalog): string {
+  const files = profile.fonts.flatMap((family) => fonts.families[family]?.files ?? []);
+  return [
+    "set -euo pipefail",
+    "command -v mise >/dev/null || curl -fsSL https://mise.run | sh",
+    'export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"',
+    `mise use -g ${profile.tools.join(" ")}`,
+    "command -v fc-cache >/dev/null || sudo apt-get install -y fontconfig",
+    'fonts="$HOME/.local/share/fonts/putio"',
+    'mkdir -p "$fonts"',
+    "font() {",
+    '  if [ -f "$fonts/$1" ] && echo "$3  $fonts/$1" | sha256sum -c --status; then return; fi',
+    '  tmp="$(mktemp)"',
+    '  curl -fsSL "$2" -o "$tmp"',
+    '  echo "$3  $tmp" | sha256sum -c --status',
+    '  install -m 0644 "$tmp" "$fonts/$1"',
+    '  rm -f "$tmp"',
+    "}",
+    ...files.map((f) => `font ${f.file} ${fonts.baseUrl}/${f.path} ${f.sha256}`),
+    'fc-cache -f "$fonts"',
+  ].join("\n");
+}
+
 export function formatTable(rows: Row[]): string {
   const all = [{ item: "item", status: "status", fix: "fix" }, ...rows];
   const w0 = Math.max(...all.map((r) => r.item.length));
@@ -294,25 +339,41 @@ export class Setup {
   }
 
   github(): void {
-    if (!have("gh")) this.row("gh signed in", "missing", "install gh first");
+    const { auth, orgMember } = this.profile.github;
+    if (auth === "proxy") this.row("gh signed in", "n/a");
+    else if (!have("gh")) this.row("gh signed in", "missing", "install gh first");
     else if (run("gh", ["auth", "status", "--active", "--hostname", "github.com"]).code !== 0)
       this.row("gh signed in", "missing", "gh auth login --web");
     else this.row("gh signed in", "ok");
-    const org = this.profile.githubOrgMember;
-    if (!org) {
+    if (!orgMember) {
       this.row("gh org member", "n/a");
       return;
     }
     const state = have("gh")
-      ? run("gh", ["api", `user/memberships/orgs/${org}`, "--jq", ".state"]).stdout.trim()
+      ? run("gh", ["api", `user/memberships/orgs/${orgMember}`, "--jq", ".state"]).stdout.trim()
       : "";
-    if (state === "active") this.row(`gh ${org} member`, "ok");
+    if (state === "active") this.row(`gh ${orgMember} member`, "ok");
     else
       this.row(
-        `gh ${org} member`,
+        `gh ${orgMember} member`,
         "missing",
-        `gh auth login --web with an active ${org} member account`,
+        `gh auth login --web with an active ${orgMember} member account`,
       );
+  }
+
+  repoTarget(entry: RepoEntry): string {
+    return expandHome(entry.path);
+  }
+
+  repoReachable(entry: RepoEntry): boolean {
+    if (this.profile.github.auth === "gh")
+      return run("gh", ["api", `repos/${entry.repo}`, "--silent"]).code === 0;
+    return (
+      run("git", ["ls-remote", "--exit-code", `https://github.com/${entry.repo}.git`, "HEAD"], {
+        timeout: 30_000,
+        env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+      }).code === 0
+    );
   }
 
   async loadRegistry(): Promise<RepoEntry[]> {
@@ -324,8 +385,9 @@ export class Setup {
   }
 
   async repos(): Promise<void> {
-    if (!have("gh")) {
-      this.row("repos", "missing", "install gh first");
+    const client = this.profile.github.auth === "gh" ? "gh" : "git";
+    if (!have(client)) {
+      this.row("repos", "missing", `install ${client} first`);
       return;
     }
     try {
@@ -338,14 +400,38 @@ export class Setup {
       );
       return;
     }
+    const total = this.registry.length;
+    if (total === 0) {
+      this.row("repos", "missing", "registry has no entries");
+      return;
+    }
+    if (this.profile.repos === "reach") {
+      let reachable = 0;
+      for (const entry of this.registry) {
+        if (entry.visibility !== "private" || this.repoReachable(entry)) reachable++;
+        else
+          this.row(
+            `repo ${entry.repo}`,
+            "unprovisioned",
+            "human: grant this machine's GitHub access to the repo",
+          );
+      }
+      this.row(
+        `repos reachable (${reachable}/${total})`,
+        reachable === total ? "ok" : "unprovisioned",
+        reachable === total ? "-" : "see repo rows",
+      );
+      return;
+    }
     let cloned = 0;
     for (const entry of this.registry) {
-      const target = expandHome(entry.path);
-      if (
-        entry.visibility === "private" &&
-        run("gh", ["api", `repos/${entry.repo}`, "--silent"]).code !== 0
-      ) {
-        this.row(`repo ${entry.repo}`, "manual", "human: ask a put.io GitHub admin for access");
+      const target = this.repoTarget(entry);
+      if (entry.visibility === "private" && !this.repoReachable(entry)) {
+        this.row(
+          `repo ${entry.repo}`,
+          "unprovisioned",
+          "human: ask a put.io GitHub admin for access",
+        );
         continue;
       }
       if (existsSync(join(target, ".git"))) {
@@ -357,11 +443,6 @@ export class Setup {
         continue;
       }
       this.row(`repo ${entry.repo}`, "missing", `gh repo clone ${entry.repo} ${entry.path}`);
-    }
-    const total = this.registry.length;
-    if (total === 0) {
-      this.row("repos", "missing", "registry has no entries");
-      return;
     }
     this.row(
       `repos cloned (${cloned}/${total})`,
@@ -519,7 +600,7 @@ export class Setup {
         continue;
       }
       const vault = this.registry?.find((r) => r.repo === VAULT_REPO);
-      const root = vault ? expandHome(vault.path) : null;
+      const root = vault ? this.repoTarget(vault) : null;
       if (!root || !existsSync(join(root, ".git"))) {
         this.row(item, "missing", `clone ${VAULT_REPO} first`);
         continue;
@@ -560,6 +641,12 @@ export class Setup {
     }
     console.log(`profile ${this.profileName}, ${this.verb}`);
     console.log(formatTable(this.rows));
+    if (this.verb === "converge" && this.profile.initializeSnippet) {
+      console.log(
+        "\nAdd to the Capy initialize script so every new machine gets the tools and fonts:\n",
+      );
+      console.log(initializeSnippet(this.profile, this.catalog.fonts));
+    }
     return this.rows.some((r) => r.status === "missing" || r.status === "unprovisioned") ? 1 : 0;
   }
 }

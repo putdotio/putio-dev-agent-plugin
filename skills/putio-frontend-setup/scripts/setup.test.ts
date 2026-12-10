@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   formatTable,
+  initializeSnippet,
   loadCatalog,
   missingFontFiles,
   opentypeHeaderMatches,
@@ -18,14 +19,14 @@ const catalog = loadCatalog(join(root, "catalog"));
 
 test("catalog keeps vault access on workstation only", () => {
   assert.deepEqual(catalog.profiles.workstation?.access, ["age identity", "vault decrypt"]);
-  assert.deepEqual(catalog.profiles.devbox?.access, []);
-  assert.ok(!catalog.profiles.devbox?.tools.includes("age"));
-  assert.ok(!catalog.profiles.devbox?.tools.includes("sops"));
+  assert.deepEqual(catalog.profiles.sandbox?.access, []);
+  assert.ok(!catalog.profiles.sandbox?.tools.includes("age"));
+  assert.ok(!catalog.profiles.sandbox?.tools.includes("sops"));
 });
 
 test("both profiles get the same MCPs and fonts", () => {
-  assert.deepEqual(catalog.profiles.devbox?.mcps, catalog.profiles.workstation?.mcps);
-  assert.deepEqual(catalog.profiles.devbox?.fonts, catalog.profiles.workstation?.fonts);
+  assert.deepEqual(catalog.profiles.sandbox?.mcps, catalog.profiles.workstation?.mcps);
+  assert.deepEqual(catalog.profiles.sandbox?.fonts, catalog.profiles.workstation?.fonts);
 });
 
 test("catalog installs one Berkeley Mono file", () => {
@@ -38,7 +39,9 @@ test("profile rejects an unknown font family", () => {
       parseProfile(
         {
           tools: [],
-          githubOrgMember: null,
+          github: { auth: "proxy", orgMember: null },
+          repos: "clone",
+          initializeSnippet: false,
           fonts: ["Comic Sans"],
           mcps: [],
           access: [],
@@ -58,7 +61,9 @@ test("profile rejects an unknown access item", () => {
       parseProfile(
         {
           tools: [],
-          githubOrgMember: null,
+          github: { auth: "proxy", orgMember: null },
+          repos: "clone",
+          initializeSnippet: false,
           fonts: [],
           mcps: [],
           access: ["root shell"],
@@ -76,7 +81,7 @@ test("args require an explicit profile", () => {
   assert.equal(parseArgs([]), null);
   assert.equal(parseArgs(["check"]), null);
   assert.equal(parseArgs(["workstation", "fix"]), null);
-  assert.deepEqual(parseArgs(["devbox"]), { profile: "devbox", verb: "check" });
+  assert.deepEqual(parseArgs(["sandbox"]), { profile: "sandbox", verb: "check" });
   assert.deepEqual(parseArgs(["workstation", "converge"]), {
     profile: "workstation",
     verb: "converge",
@@ -129,4 +134,24 @@ test("table aligns columns", () => {
     formatTable([{ item: "tool gh", status: "ok", fix: "-" }]),
     "item     status  fix\ntool gh  ok      -",
   );
+});
+
+test("sandbox checks repo access through git and leaves clones to the platform", () => {
+  assert.deepEqual(catalog.profiles.sandbox?.github, { auth: "proxy", orgMember: null });
+  assert.equal(catalog.profiles.sandbox?.repos, "reach");
+  assert.equal(catalog.profiles.workstation?.repos, "clone");
+  assert.equal(catalog.profiles.workstation?.github.auth, "gh");
+});
+
+test("initialize snippet pins every font file and installs the tools", () => {
+  const sandbox = catalog.profiles.sandbox;
+  assert.ok(sandbox);
+  const snippet = initializeSnippet(sandbox, catalog.fonts);
+  for (const family of sandbox.fonts)
+    for (const file of catalog.fonts.families[family]?.files ?? [])
+      assert.ok(
+        snippet.includes(`${file.file} ${catalog.fonts.baseUrl}/${file.path} ${file.sha256}`),
+      );
+  assert.ok(snippet.includes(`mise use -g ${sandbox.tools.join(" ")}`));
+  assert.ok(!/\b(age|sops)\b/.test(snippet));
 });

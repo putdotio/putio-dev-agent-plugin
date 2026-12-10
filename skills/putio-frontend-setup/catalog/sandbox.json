@@ -1,6 +1,11 @@
 {
   "tools": ["gh", "jq"],
-  "githubOrgMember": null,
+  "github": {
+    "auth": "proxy",
+    "orgMember": null
+  },
+  "repos": "reach",
+  "initializeSnippet": true,
   "fonts": ["GT America", "Berkeley Mono"],
   "mcps": ["Paper", "Notion", "Sentry", "Slack", "Intercom"],
   "access": [],
