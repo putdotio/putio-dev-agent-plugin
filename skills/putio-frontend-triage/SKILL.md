@@ -11,21 +11,33 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 
 1. Get the app, platform, version or build, and the failure time.
 2. Match the version or build to a repo tag before you pick a repo: `git ls-remote --tags origin '*<build>*'`.
-3. Pick the branch line below. Confirm the bug on its live code path.
+3. Pick the repo and branch line below. Confirm the bug on its live code path.
 4. Read the repo's `AGENTS.md`, recent merged PRs, and closed issues.
 5. Check [rejected approaches](./references/rejected.md) before you propose a fix.
 6. File one verified problem where the team's frontend tracking workflow says.
 7. Public issues and PRs carry no customer details and no links to private sources.
+
+## Surface to repo
+
+| Surface                                                              | Repo                                       |
+| -------------------------------------------------------------------- | ------------------------------------------ |
+| `app.put.io`, `auth.put.io`, `put.io` marketing site, TV web rewrite | `putio-web`                                |
+| `tv.put.io`, packaged Tizen and webOS legacy shells                  | `putio-tv-legacy`                          |
+| Browser extension                                                    | `putio-webextension`                       |
+| Roku                                                                 | `putio-roku`                               |
+| `static.put.io`                                                      | `putio-static`                             |
+| Raycast                                                              | `putio-raycast`                            |
+| CLI, sync apps, and SDKs                                             | Entries in `putio-frontend-dev/repos.json` |
 
 ## Branch lines
 
 - `putio-ios` `main`: SwiftUI rewrite for iOS, watchOS, and tvOS (TestFlight betas).
 - `putio-ios` `legacy`: 3.x UIKit App Store app; tags `v3.*`. Its bundle ID is `com.putio.tvOS`.
 - `putio-tv-native-legacy`: Apple TV 2.x; tags `apple-tv-v2.*`.
-- An Apple TV build with no `apple-tv-v2.*` tag: check `putio-ios` `main` (`Apps/tvOS`).
+- An Apple TV build with no `apple-tv-v2.*` tag: inspect `putio-ios` `main` (`Apps/tvOS`) as a search hint. Corroborate the build or release before patching; a missing tag does not prove ownership.
 - `putio-tv-native-legacy` Android TV is retired; its last tag is `android-tv-v2.*`.
 - `putio-android`: phone and Android TV, `io.put.putio`; tags `v3.*`.
-- Other put.io frontend repos ship from `main`.
+- Check each other put.io frontend repo's default branch before routing (for example, `putio-sync` ships from `v2` and `putio-sync-desktop` ships from `master`).
 
 ## Sentry project to repo
 
@@ -39,7 +51,7 @@ Route by project and release prefix:
 - `android-tv` `io.put.putio@3.*`: `putio-android`.
 - `android-tv` `io.put.putio@2.*`: retired `putio-tv-native-legacy` Android builds. No code fix.
 - `roku` `putio-roku@*`: `putio-roku`.
-- A `+<sha>` release suffix is a commit. Find its repo with `git cat-file -e <sha>`.
+- A `+<sha>` release suffix is a commit. Find its repo with `git cat-file -e <sha>` in a fetched, non-shallow clone.
 
 ## Find the user's signals
 
@@ -47,8 +59,9 @@ Route by project and release prefix:
 - Get the put.io user ID from the support tool's contact record first.
 - PostHog: query events where `distinct_id` is the user ID.
 - Check `app`, `app_version`, `runtime`, `os_version`, and `video_player`.
-- `putio-tv-legacy` sends only `app_opened`. No playback events is normal there.
+- `putio-tv-legacy` PostHog sends only `app_opened`. No playback events is normal there.
+- `putio-web` `apps/tv` PostHog emits `app: "tv"`, `playback_started`, and the signed-in user ID as `distinct_id`.
 - Sentry: search `user.id:<id>` across projects, then filter by the reported release.
-- `putio-web` `apps/tv` events carry no user ID. Match them by time window, release, and OS.
+- `putio-web` `apps/tv` Sentry events carry no user ID. Match them by time window, release, and OS.
 - A stalling or buffering stream usually raises no error.
-- For a stall with no error, suggest another video player or playback method. Say that you found no error.
+- For a stall with no error, recommend to support that the user try another video player or playback method. State that no error was found.
