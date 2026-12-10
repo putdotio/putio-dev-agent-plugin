@@ -17,7 +17,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
    - App / browser / TV / device proof: [test harness](./references/test-harness.md)
    - `start_from` / played state: [played state](./references/played-state.md)
    - `putio` CLI harness: [CLI harness](./references/cli-harness.md)
-   - Machine tools, clones, brand fonts & MCPs: the user runs `/putio-frontend-setup`
+   - Machine setup: mise with `gh`, `jq`, `age`, and `sops`; [repos.json](./repos.json) clones at their paths; GT America and Berkeley Mono installed; put.io Paper, Notion, Sentry, Slack, and Intercom MCPs
    - Notion (read via Notion MCP; edit only when asked, Frontend pages only): [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
 
 ## Repositories

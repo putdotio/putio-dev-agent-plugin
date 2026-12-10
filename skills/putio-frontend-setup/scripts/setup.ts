@@ -295,7 +295,7 @@ export class Setup {
 
   github(): void {
     if (!have("gh")) this.row("gh signed in", "missing", "install gh first");
-    else if (run("gh", ["auth", "status"]).code !== 0)
+    else if (run("gh", ["auth", "status", "--active", "--hostname", "github.com"]).code !== 0)
       this.row("gh signed in", "missing", "gh auth login --web");
     else this.row("gh signed in", "ok");
     const org = this.profile.githubOrgMember;
@@ -359,6 +359,10 @@ export class Setup {
       this.row(`repo ${entry.repo}`, "missing", `gh repo clone ${entry.repo} ${entry.path}`);
     }
     const total = this.registry.length;
+    if (total === 0) {
+      this.row("repos", "missing", "registry has no entries");
+      return;
+    }
     this.row(
       `repos cloned (${cloned}/${total})`,
       cloned === total ? "ok" : "missing",
@@ -434,7 +438,10 @@ export class Setup {
   }
 
   async mcps(): Promise<void> {
-    const listed = have("claude") ? run("claude", ["mcp", "list"], { timeout: 60_000 }).stdout : "";
+    const listed =
+      process.env.CLAUDECODE === "1" && have("claude")
+        ? run("claude", ["mcp", "list"], { timeout: 60_000 }).stdout
+        : "";
     for (const name of this.union((p) => p.mcps)) {
       if (!this.profile.mcps.includes(name)) {
         this.row(`mcp ${name}`, "n/a");
