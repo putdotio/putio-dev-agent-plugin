@@ -4,7 +4,7 @@
     { "name": "putio-dev-agent-plugin", "repo": "putdotio/putio-dev-agent-plugin", "path": "~/projects/putdotio/putio-dev-agent-plugin", "owns": ["frontend", "backend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "agent-skills", "coding-agents", "developer-tools"] }
   ],
   "internal": [
-    { "name": "putio-internal", "repo": "putdotio/internal", "path": "~/projects/putdotio/putio-internal", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "internal", "support", "intake", "triage"] }
+    { "name": "putio-internal", "repo": "putdotio/internal", "path": "~/projects/putdotio/putio-internal", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "internal", "support", "intake", "triage", "fnox", "secrets"] }
   ],
   "design": [
     { "name": "putio-design", "repo": "putdotio/putio-design", "path": "~/projects/putdotio/putio-design", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "design-system", "design-tokens", "product-design", "prototypes"] },
@@ -41,7 +41,6 @@
   ],
   "infra": [
     { "name": "putio-infra", "repo": "putdotio/infra", "path": "~/projects/putdotio/putio-infra", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "infrastructure", "opentofu", "aws", "iam"] },
-    { "name": "putio-frontend-vault", "repo": "putdotio/putio-frontend-vault", "path": "~/projects/putdotio/putio-frontend-vault", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "sops", "age-encryption", "secrets-management"] },
     { "name": "putio-static", "repo": "putdotio/putio-static", "path": "~/projects/putdotio/putio-static", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "static-assets", "sst", "aws", "s3", "cloudfront"] }
   ],
   "tools": [

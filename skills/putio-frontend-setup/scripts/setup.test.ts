@@ -20,7 +20,7 @@ test("catalog keeps vault access on workstation only", () => {
   assert.deepEqual(catalog.profiles.workstation?.access, ["age identity", "vault decrypt"]);
   assert.deepEqual(catalog.profiles.sandbox?.access, []);
   assert.ok(!catalog.profiles.sandbox?.tools.includes("age"));
-  assert.ok(!catalog.profiles.sandbox?.tools.includes("sops"));
+  assert.ok(!catalog.profiles.sandbox?.tools.includes("fnox"));
 });
 
 test("both profiles get the same MCPs and fonts", () => {
@@ -128,7 +128,7 @@ test("registry parses the frontend repos.json", async () => {
     JSON.parse(await readFile(join(root, "..", "putio-frontend-dev", "repos.json"), "utf8")),
   );
   assert.ok(
-    entries.some((e) => e.repo === "putdotio/putio-frontend-vault" && e.visibility === "private"),
+    entries.some((e) => e.repo === "putdotio/internal" && e.visibility === "private"),
   );
 });
 

@@ -1,5 +1,5 @@
 {
-  "tools": ["gh", "jq", "age", "sops"],
+  "tools": ["gh", "jq", "age", "fnox"],
   "github": {
     "auth": "gh",
     "orgMember": "putdotio"

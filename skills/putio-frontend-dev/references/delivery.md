@@ -40,12 +40,12 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 
 - Default `verify` runs without secrets; secret-dependent flows get their own
   target (`live-test`, `deploy`, `release`).
-- Keep public repos free of SOPS setup scripts and internal vault wiring;
-  inject maintainer secrets from the frontend vault through
-  `sops exec-env --same-process <payload> '<command>'`. Only write a gitignored
-  `0600` `.env.local` when a tool or runtime cannot read process environment
-  variables, and remove it before removing a worktree. `.gitignore` keeps
-  `!.env.example` tracked.
+- Keep public repos free of secret-manager setup scripts and internal wiring;
+  inject maintainer dev/test secrets via
+  `fnox -c ~/projects/putdotio/putio-internal/fnox.toml [-P <profile>] exec -- <command>`.
+  Only write a gitignored `0600` `.env.local` when a tool or runtime cannot read
+  process environment variables, and remove it before removing a worktree.
+  `.gitignore` keeps `!.env.example` tracked.
 - Exceptions keep their own setup: native Xcode builds, repos that
   hold signing material, and repos whose `.env.example` carries plain device or
   runtime values.

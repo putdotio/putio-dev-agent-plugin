@@ -46,7 +46,7 @@ const ACCESS_ITEMS = ["age identity", "vault decrypt"];
 const PROFILE_NAMES = ["workstation", "sandbox"];
 const REGISTRY_URL =
   "https://raw.githubusercontent.com/putdotio/putio-dev-agent-plugin/main/skills/putio-frontend-dev/repos.json";
-const VAULT_REPO = "putdotio/putio-frontend-vault";
+const VAULT_REPO = "putdotio/internal";
 
 class CatalogError extends Error {}
 
@@ -512,6 +512,13 @@ export class Setup {
   }
 
   ageIdentityFile(): string {
+    if (process.env.FNOX_AGE_KEY_FILE) return process.env.FNOX_AGE_KEY_FILE;
+    const fnoxKey = join(
+      process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
+      "fnox",
+      "age.txt",
+    );
+    if (existsSync(fnoxKey)) return fnoxKey;
     if (process.env.SOPS_AGE_KEY_FILE) return process.env.SOPS_AGE_KEY_FILE;
     if (this.mac)
       return join(homedir(), "Library", "Application Support", "sops", "age", "keys.txt");
@@ -524,20 +531,12 @@ export class Setup {
   }
 
   hasAgeIdentity(): boolean {
-    if (process.env.SOPS_AGE_KEY) return true;
+    if (process.env.FNOX_AGE_KEY || process.env.SOPS_AGE_KEY) return true;
     try {
       return statSync(this.ageIdentityFile()).isFile();
     } catch {
       return false;
     }
-  }
-
-  vaultPayloads(root: string): string[] {
-    const dir = join(root, "secrets");
-    if (!existsSync(dir)) return [];
-    return readdirSync(dir, { recursive: true, encoding: "utf8" })
-      .filter((f) => /\.sops\.[a-z]+$/.test(f))
-      .map((f) => join(dir, f));
   }
 
   access(): void {
@@ -553,27 +552,26 @@ export class Setup {
           this.row(
             item,
             "unprovisioned",
-            "human: follow the putio-frontend-vault README to create an identity and request access",
+            "human: create an age identity at ~/.config/fnox/age.txt and request access in putdotio/internal",
           );
         continue;
       }
       const vault = this.registry?.find((r) => r.repo === VAULT_REPO);
       const root = vault ? this.repoTarget(vault) : null;
-      if (!root || !existsSync(join(root, ".git"))) {
+      const config = root ? join(root, "fnox.toml") : null;
+      if (!root || !config || !existsSync(config)) {
         this.row(item, "missing", `clone ${VAULT_REPO} first`);
         continue;
       }
-      if (!have("sops") || !identity) {
-        this.row(item, "unprovisioned", "needs sops and an age identity");
+      if (!have("fnox") || !identity) {
+        this.row(item, "unprovisioned", "needs fnox and an age identity");
         continue;
       }
-      const payloads = this.vaultPayloads(root);
-      const readable = payloads.filter(
-        (file) =>
-          run("sops", ["decrypt", file], { stdio: ["ignore", "ignore", "ignore"] }).code === 0,
-      ).length;
-      if (readable > 0) this.row(`${item} (${readable}/${payloads.length})`, "ok");
-      else this.row(item, "unprovisioned", "human: ask a vault admin to grant this age identity");
+      const checked = run("fnox", ["-c", config, "check", "--all", "--strict"], {
+        stdio: ["ignore", "ignore", "ignore"],
+      });
+      if (checked.code === 0) this.row(item, "ok");
+      else this.row(item, "unprovisioned", "human: ask a maintainer to add this age recipient to putdotio/internal fnox.toml");
     }
   }
 

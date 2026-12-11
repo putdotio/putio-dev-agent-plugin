@@ -13,7 +13,7 @@ pnpm, and platform toolchains in their own mise config or version files.
 The user names the profile. Ask when the request does not name one.
 
 - `workstation`: a person's machine with supervised agents. Software plus vault
-  access (age identity, sops decrypt).
+  access (age identity, `fnox check`).
 - `sandbox`: an unattended agent machine, such as a Capy VM run from Slack or
   automations. Software only; the GitHub auth and vault rows show `n/a`.
 
@@ -77,8 +77,9 @@ owner.
   profiles,
   each proven by one read-only call. Paper renders only Google Fonts and
   installed fonts.
-- **Vault (`workstation`):** an age identity exists, and `sops` decrypts at
-  least one `putio-frontend-vault` payload. Plaintext goes to `/dev/null`.
+- **Vault (`workstation`):** an age identity exists at `~/.config/fnox/age.txt`
+  (or `FNOX_AGE_KEY_FILE`), and `fnox check --all --strict` resolves
+  `putdotio/internal` `fnox.toml` without printing values.
 
 Font binaries are licensed: they stay on the machine, outside every repository.
 
