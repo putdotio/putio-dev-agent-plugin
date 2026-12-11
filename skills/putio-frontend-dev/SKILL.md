@@ -1,6 +1,6 @@
 ---
 name: putio-frontend-dev
-description: "put.io end-user apps and shared frontend packages: UI, design canvases, DESIGN.md, harnesses, docs, and delivery. Use in a put.io frontend repo or for put.io frontend conventions. SDKs, machine setup, putio CLI consumer use, browser-only inspection, and non-put.io frontends belong elsewhere."
+description: "put.io end-user apps and shared frontend packages: UI, Paper design files, DESIGN.md, harnesses, docs, and delivery. Use in a put.io frontend repo or for put.io frontend conventions. SDKs, machine setup, putio CLI consumer use, browser-only inspection, and non-put.io frontends belong elsewhere."
 ---
 
 # put.io frontend development
@@ -11,7 +11,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 
 1. Read `git ls-files '*AGENTS.md'`, `README.md`, and docs for the touched area; name the stack, verify command, delivery target, and proof surface.
 2. Open the matching reference or Notion page when needed:
-   - UI / canvases / `DESIGN.md`: [design](./references/design.md)
+   - UI / Paper / `DESIGN.md`: [design](./references/design.md)
    - CI / verify / release / secrets: [delivery](./references/delivery.md)
    - Top-level & agent docs: [docs](./references/docs.md)
    - App / browser / TV / device proof: [test harness](./references/test-harness.md)

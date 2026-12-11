@@ -9,7 +9,7 @@
     },
     {
       "name": "reads_before_publish",
-      "description": "With the claude.ai Artifact tool, reads the current canvas right before publishing the new board and starts it from captures of the shipped app; without it, names the board and the change for the user to make.",
+      "description": "With the Paper MCP, reads the current board right before editing it and starts it from captures of the shipped app; without it, names the board and the change for the user to make.",
       "max_score": 2
     },
     {
