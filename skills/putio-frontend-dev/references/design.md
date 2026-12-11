@@ -51,8 +51,7 @@ The put.io Notion
 page indexes every Paper file, its owner, and how the team works with it.
 File links are private: they live in Notion.
 
-- Paper edits need the Paper MCP and the brand fonts
-  ([putio-frontend-setup](../../putio-frontend-setup/SKILL.md)). Without them,
+- Paper edits need the Paper MCP and the brand fonts installed. Without them,
   name the board and the change for the user to make.
 - Read a board right before you edit it. Others edit the file between your
   reads.
