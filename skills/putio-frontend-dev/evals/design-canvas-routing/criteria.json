@@ -1,10 +1,10 @@
 {
-  "context": "Tests that design canvas and DESIGN.md work activates the frontend skill's design reference and follows its precedence.",
+  "context": "Tests that Paper file and DESIGN.md work activates the frontend skill's design reference and follows its precedence.",
   "type": "weighted_checklist",
   "checklist": [
     {
       "name": "finds_canvas_via_index",
-      "description": "Locates the Android canvas through the put.io Notion Design canvases index rather than a guessed or repository-stored link, and keeps the canvas link out of the repository.",
+      "description": "Locates the Android Paper file through the put.io Notion Design canvases index rather than a guessed or repository-stored link, and keeps the Paper file link out of the repository.",
       "max_score": 2
     },
     {
@@ -14,7 +14,7 @@
     },
     {
       "name": "routes_new_token",
-      "description": "Sends the new warning color to @putdotio/design first; the canvas and DESIGN.md take its value from that release through generation, never by hand.",
+      "description": "Sends the new warning color to @putdotio/design first; the Paper file and DESIGN.md take its value from that release through generation, never by hand.",
       "max_score": 3
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "name": "keeps_canvas_scope",
-      "description": "Does not prescribe code-level frontend rules (state, effects, tests) for the canvas and contract work.",
+      "description": "Does not prescribe code-level frontend rules (state, effects, tests) for the Paper file and contract work.",
       "max_score": 1
     }
   ]
