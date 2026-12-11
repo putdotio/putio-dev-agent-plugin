@@ -12,9 +12,8 @@ fix the lower one.
    records decisions and owns platform-only values, such as the app's type
    scale. Before adding a value to putio-design, check how sibling apps own
    it.
-3. **The platform's canvas**: a claude.ai Design canvas with boards and
-   reference captures. A choice on the canvas becomes binding when it lands
-   in `DESIGN.md`.
+3. **The platform's Paper file**: boards and reference captures. A choice in
+   Paper becomes binding when it lands in `DESIGN.md`.
 
 ## Rules
 
@@ -28,8 +27,8 @@ fix the lower one.
 ## Loop
 
 1. **Capture** the shipped app through the repository's harness.
-2. **Board** the change on the canvas, starting from those captures, with
-   references beside it.
+2. **Board** the change in the platform's Paper file, starting from those
+   captures, with references beside it.
 3. **Record** the chosen option in `DESIGN.md`, in the pull request that
    builds it or in a docs pull request before it.
 4. **Build**, then compare proof captures against the board.
@@ -45,22 +44,19 @@ fix the lower one.
   matter.
 - The repository's verify gate lints `DESIGN.md` against the format.
 
-## Canvases
+## Paper
 
 The put.io Notion
 [Design canvases](https://app.notion.com/p/403d546ba2f581b89776c1760cf77bae)
-page indexes every canvas, its owner, and how the team works with it. Canvas
-links are private: they live in Notion.
+page indexes every Paper file, its owner, and how the team works with it.
+File links are private: they live in Notion.
 
-- Canvas edits need a harness with the claude.ai Artifact tool. Without one,
+- Paper edits need the Paper MCP and the brand fonts installed. Without them,
   name the board and the change for the user to make.
-- Read the canvas right before each publish. Others edit it between your
+- Read a board right before you edit it. Others edit the file between your
   reads.
-- Each canvas loads fonts and Phosphor from its own uploaded assets. Copy
-  them between canvases server-side, then repoint the canvas's kit CSS to the
-  new asset URLs.
-- Add a new space for a platform as a page in its existing canvas.
+- Add a new space for a platform as a page in its existing file.
 - Boards carry one-line titles and labels. Rules, parity lists and rationale
   go to Notion.
-- Reference captures of ecosystem apps stay on the canvas's reference pages,
+- Reference captures of ecosystem apps stay on the file's References page,
   labeled with the app's name.
