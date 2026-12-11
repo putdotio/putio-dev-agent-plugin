@@ -46,7 +46,7 @@ const ACCESS_ITEMS = ["age identity", "vault decrypt"];
 const PROFILE_NAMES = ["workstation", "sandbox"];
 const REGISTRY_URL =
   "https://raw.githubusercontent.com/putdotio/putio-dev-agent-plugin/main/skills/putio-frontend-dev/repos.json";
-const VAULT_REPO = "putdotio/internal";
+const INTERNAL_REPO = "putdotio/internal";
 
 class CatalogError extends Error {}
 
@@ -240,6 +240,30 @@ function run(
     code: result.status ?? 1,
     stdout: typeof result.stdout === "string" ? result.stdout : "",
   };
+}
+
+export function checkProfiles(config: string): string | undefined {
+  for (const profile of ["test", "oauth", "sdk", "roku"]) {
+    const result = spawnSync(
+      "fnox",
+      [
+        "-c",
+        config,
+        "-P",
+        profile,
+        "--no-defaults",
+        "--non-interactive",
+        "check",
+        "--all",
+        "--strict",
+      ],
+      { stdio: "ignore", timeout: 20_000, killSignal: "SIGKILL" },
+    );
+    if (result.error) return `fnox ${profile}: ${result.error.message}`;
+    if (result.status !== 0)
+      return `fnox ${profile}: check the profile, age identity and recipients`;
+  }
+  return undefined;
 }
 
 function have(cmd: string): boolean {
@@ -513,25 +537,11 @@ export class Setup {
 
   ageIdentityFile(): string {
     if (process.env.FNOX_AGE_KEY_FILE) return process.env.FNOX_AGE_KEY_FILE;
-    const fnoxKey = join(
-      process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
-      "fnox",
-      "age.txt",
-    );
-    if (existsSync(fnoxKey)) return fnoxKey;
-    if (process.env.SOPS_AGE_KEY_FILE) return process.env.SOPS_AGE_KEY_FILE;
-    if (this.mac)
-      return join(homedir(), "Library", "Application Support", "sops", "age", "keys.txt");
-    return join(
-      process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
-      "sops",
-      "age",
-      "keys.txt",
-    );
+    return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "fnox", "age.txt");
   }
 
   hasAgeIdentity(): boolean {
-    if (process.env.FNOX_AGE_KEY || process.env.SOPS_AGE_KEY) return true;
+    if (process.env.FNOX_AGE_KEY) return true;
     try {
       return statSync(this.ageIdentityFile()).isFile();
     } catch {
@@ -556,22 +566,20 @@ export class Setup {
           );
         continue;
       }
-      const vault = this.registry?.find((r) => r.repo === VAULT_REPO);
-      const root = vault ? this.repoTarget(vault) : null;
+      const internal = this.registry?.find((r) => r.repo === INTERNAL_REPO);
+      const root = internal ? this.repoTarget(internal) : null;
       const config = root ? join(root, "fnox.toml") : null;
       if (!root || !config || !existsSync(config)) {
-        this.row(item, "missing", `clone ${VAULT_REPO} first`);
+        this.row(item, "missing", `clone ${INTERNAL_REPO} first`);
         continue;
       }
       if (!have("fnox") || !identity) {
         this.row(item, "unprovisioned", "needs fnox and an age identity");
         continue;
       }
-      const checked = run("fnox", ["-c", config, "check", "--all", "--strict"], {
-        stdio: ["ignore", "ignore", "ignore"],
-      });
-      if (checked.code === 0) this.row(item, "ok");
-      else this.row(item, "unprovisioned", "human: ask a maintainer to add this age recipient to putdotio/internal fnox.toml");
+      const failure = checkProfiles(config);
+      if (failure) this.row(item, "unprovisioned", failure);
+      else this.row(item, "ok");
     }
   }
 
