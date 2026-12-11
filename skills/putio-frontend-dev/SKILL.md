@@ -25,7 +25,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 [repos.json](./repos.json) maps repos, paths, owning teams, and visibility.
 
 - Cross-repo tasks iterate `owns` containing `frontend` (include SDKs only when asked) and run each repo's `verify`.
-- Shared-repo frontend scope: `putdotio/.github` (`frontend-*` workflows, shared `actions/*`, Renovate presets) and this plugin (`putio-frontend-dev`, `putio-frontend-triage`, `putio-sdk-dev`).
+- Shared-repo frontend scope: `putdotio/.github` (`frontend-*` workflows, shared `actions/*`, Renovate presets) and this plugin (`putio-frontend-dev`, `putio-frontend-setup`, `putio-frontend-triage`, `putio-sdk-dev`).
 - Check `visibility` before cross-referencing: private content stays in private repos.
 
 ## Rules
