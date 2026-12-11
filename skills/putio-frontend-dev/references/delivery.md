@@ -42,7 +42,7 @@ Each repo's workflows and release config own its targets, triggers, and gates.
   target (`live-test`, `deploy`, `release`).
 - Keep public repos free of secret-manager setup scripts and internal wiring;
   inject maintainer dev/test secrets via
-  `fnox -c ~/projects/putdotio/putio-internal/fnox.toml -P <profile> --no-defaults exec -- <command>`.
+  `fnox -c ~/projects/putdotio/putio-internal/fnox.toml -P <profile> exec -- <command>`.
   Select `test` for account tests, `oauth` for auth development, `sdk` for SDK live tests or `roku` for Roku. Agents never run `op`.
   Only write a gitignored `0600` `.env.local` when a tool or runtime cannot read
   process environment variables, and remove it before removing a worktree.
