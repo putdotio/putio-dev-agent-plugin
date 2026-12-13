@@ -10,7 +10,7 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 ## Route a report
 
 1. Get the app, platform, version or build, and the failure time.
-2. Match the version or build to a repo tag before you pick a repo: `git ls-remote --tags origin '*<build>*'`.
+2. Use the surface and release prefix below to shortlist repositories. Check each candidate with `git ls-remote --tags https://github.com/putdotio/<repo>.git '*<build>*'`.
 3. Pick the repo and branch line below. Confirm the bug on its live code path.
 4. Read the repo's `AGENTS.md`, recent merged PRs, and closed issues.
 5. Check [rejected approaches](./references/rejected.md) before you propose a fix.
@@ -19,15 +19,15 @@ Target repo `AGENTS.md` files and current tags win over this skill.
 
 ## Surface to repo
 
-| Surface                                                              | Repo                                       |
-| -------------------------------------------------------------------- | ------------------------------------------ |
-| `app.put.io`, `auth.put.io`, `put.io` marketing site, TV web rewrite | `putio-web`                                |
-| `tv.put.io`, packaged Tizen and webOS legacy shells                  | `putio-tv-legacy`                          |
-| Browser extension                                                    | `putio-webextension`                       |
-| Roku                                                                 | `putio-roku`                               |
-| `static.put.io`                                                      | `putio-static`                             |
-| Raycast                                                              | `putio-raycast`                            |
-| CLI, sync apps, and SDKs                                             | Entries in `putio-frontend-dev/repos.json` |
+| Surface                                                              | Repo                                                                                                     |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `app.put.io`, `auth.put.io`, `put.io` marketing site, TV web rewrite | `putio-web`                                                                                              |
+| `tv.put.io`, packaged Tizen and webOS legacy shells                  | `putio-tv-legacy`                                                                                        |
+| Browser extension                                                    | `putio-webextension`                                                                                     |
+| Roku                                                                 | `putio-roku`                                                                                             |
+| `static.put.io`                                                      | `putio-static`                                                                                           |
+| Raycast                                                              | `putio-raycast`                                                                                          |
+| CLI, sync apps, and SDKs                                             | [Frontend registry](https://github.com/putdotio/putstack/blob/main/skills/putio-frontend-dev/repos.json) |
 
 ## Branch lines
 
