@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "putio-dev",
+  "name": "putstack",
   "description": "put.io skills for developing and reviewing put.io frontend apps and SDKs.",
   "author": {
     "name": "put.io",
     "url": "https://github.com/putdotio"
   },
-  "homepage": "https://github.com/putdotio/putio-dev-agent-plugin",
-  "repository": "https://github.com/putdotio/putio-dev-agent-plugin",
+  "homepage": "https://github.com/putdotio/putstack",
+  "repository": "https://github.com/putdotio/putstack",
   "license": "MIT",
   "keywords": ["skills", "putio"]
 }

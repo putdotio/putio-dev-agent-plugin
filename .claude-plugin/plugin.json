@@ -1,11 +1,11 @@
 {
-  "name": "putio-dev",
-  "displayName": "put.io dev",
+  "name": "putstack",
+  "displayName": "putstack",
   "description": "put.io skills for developing and reviewing put.io frontend apps and SDKs.",
   "author": {
     "name": "put.io",
     "url": "https://github.com/putdotio"
   },
-  "homepage": "https://github.com/putdotio/putio-dev-agent-plugin",
+  "homepage": "https://github.com/putdotio/putstack",
   "license": "MIT"
 }

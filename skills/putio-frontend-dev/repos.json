@@ -1,7 +1,7 @@
 {
   "workspace": [
     { "name": "putio-github", "repo": "putdotio/.github", "path": "~/projects/putdotio/putio-github", "owns": ["frontend", "backend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "github-actions", "reusable-workflows", "ci"] },
-    { "name": "putio-dev-agent-plugin", "repo": "putdotio/putio-dev-agent-plugin", "path": "~/projects/putdotio/putio-dev-agent-plugin", "owns": ["frontend", "backend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "agent-skills", "coding-agents", "developer-tools"] }
+    { "name": "putstack", "repo": "putdotio/putstack", "path": "~/projects/putdotio/putstack", "owns": ["frontend", "backend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "agent-skills", "coding-agents", "developer-tools"] }
   ],
   "internal": [
     { "name": "putio-internal", "repo": "putdotio/internal", "path": "~/projects/putdotio/putio-internal", "owns": ["frontend"], "mode": "managed", "visibility": "private", "topics": ["putio", "frontend", "internal", "support", "intake", "triage", "fnox", "secrets"] }

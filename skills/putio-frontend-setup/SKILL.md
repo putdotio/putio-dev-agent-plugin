@@ -61,7 +61,7 @@ owner.
   and that account also uploads PR media. On `sandbox`, git and `gh` go through
   the platform's GitHub proxy, so the machine holds no GitHub token.
 - **Repos:** every entry of the frontend registry (`repos.json` from
-  `putdotio/putio-dev-agent-plugin` on `main`; set `PUTIO_REPOS_JSON` to use a
+  `putdotio/putstack` on `main`; set `PUTIO_REPOS_JSON` to use a
   local file). On `workstation`, each is cloned at its canonical path and
   private entries are reachable. On `sandbox`, the platform clones the repos
   (Capy: its project config), so the check is `git ls-remote` access only.

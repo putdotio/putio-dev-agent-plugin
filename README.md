@@ -3,7 +3,7 @@
     <img src="https://static.put.io/images/putio-boncuk.png" width="72" alt="put.io logo">
   </p>
 
-  <h1>putdotio/putio-dev-agent-plugin</h1>
+  <h1>putdotio/putstack</h1>
 
   <p>Standalone skills for put.io development.</p>
 </div>
@@ -22,27 +22,28 @@
 Browse the catalog:
 
 ```bash
-pnpm dlx skills add putdotio/putio-dev-agent-plugin --list
+pnpm dlx skills add putdotio/putstack --list
 ```
 
 Install one skill globally:
 
 ```bash
-pnpm dlx skills add putdotio/putio-dev-agent-plugin -g -s putio-frontend-dev
+pnpm dlx skills add putdotio/putstack -g -s putio-frontend-dev
 ```
 
 Replace `putio-frontend-dev` with another catalog name. Omit `-g` for a
 repository-local installation.
 
-The repository is also the `putio` marketplace with one plugin, `putio-dev`,
+The repository is also the `putstack` marketplace with one plugin, `putstack`,
 that bundles all skills:
 
 ```bash
-claude plugin marketplace add putdotio/putio-dev-agent-plugin
-claude plugin install putio-dev@putio
+claude plugin marketplace add putdotio/putstack
+claude plugin install putstack@putstack
 ```
 
-The marketplace serves `main`.
+The marketplace serves `main`. If you installed `putio-dev@putio`, switch to
+`putstack@putstack` and remove the old installation to avoid duplicate skills.
 
 Codex takes the same marketplace with `codex plugin marketplace add` and
 `codex plugin add`. Cursor and Grok Build read `.cursor-plugin/plugin.json`.

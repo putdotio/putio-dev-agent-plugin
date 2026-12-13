@@ -1,5 +1,5 @@
 {
-  "name": "putio",
+  "name": "putstack",
   "description": "put.io skills for developing and reviewing put.io frontend apps and SDKs.",
   "owner": {
     "name": "put.io",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "putio-dev",
+      "name": "putstack",
       "source": "./",
       "description": "put.io frontend and SDK development skills.",
       "category": "development"

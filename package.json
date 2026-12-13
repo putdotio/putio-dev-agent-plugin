@@ -1,5 +1,5 @@
 {
-  "name": "@putdotio/putio-dev-agent-plugin",
+  "name": "@putdotio/putstack",
   "private": true,
   "type": "module",
   "engines": {

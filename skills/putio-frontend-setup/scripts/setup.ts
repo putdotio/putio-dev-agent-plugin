@@ -45,7 +45,7 @@ export type RepoEntry = { name: string; repo: string; path: string; visibility: 
 const ACCESS_ITEMS = ["age identity", "vault decrypt"];
 const PROFILE_NAMES = ["workstation", "sandbox"];
 const REGISTRY_URL =
-  "https://raw.githubusercontent.com/putdotio/putio-dev-agent-plugin/main/skills/putio-frontend-dev/repos.json";
+  "https://raw.githubusercontent.com/putdotio/putstack/main/skills/putio-frontend-dev/repos.json";
 const INTERNAL_REPO = "putdotio/internal";
 
 class CatalogError extends Error {}
