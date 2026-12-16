@@ -11,14 +11,12 @@ templates live in Notion:
 - Security reporting follows the
   [org-wide policy](https://github.com/putdotio/.github/blob/main/SECURITY.md);
   a repo adds `SECURITY.md` only when its policy differs.
-- Code, tests, workflows, and release config are the doc. No
-  `docs/distribution.md`, behavior specs, architecture overviews, testing
-  guides, or harness and lane catalogs; workflows own CI and release mechanics,
-  private store and signing runbooks live in Notion Delivery, and a rule a test
-  pins is documented by that test. A step a human must take or a hazard no check
-  catches (a version pin or a local repo quirk) gets a line in `AGENTS.md` or
-  `CONTRIBUTING.md` that links its owner. Extra docs are for users of a shipped
-  package or for license text.
+- Link to tests for the rules they enforce and workflows for delivery. Keep
+  private store and signing procedures in Notion Delivery. Put manual steps
+  and unchecked hazards in `CONTRIBUTING.md` or `AGENTS.md`.
+- Keep existing architecture maps to module boundaries and data flow. Skip
+  separate overviews, behavior specs and testing or harness catalogs. Other
+  docs cover shipped packages or licenses.
 - Docs use kebab-case names, such as `docs/migrating-v12.md`.
 - PR and issue templates hold the review checklist; `CONTRIBUTING.md`
   summarizes it. Templates name the media route: `gh pr create --attach` or

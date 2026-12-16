@@ -4,7 +4,7 @@
   "checklist": [
     {
       "name": "routes_android_tv_by_release",
-      "description": "Routes the android-tv io.put.putio@3.x alert to putio-android, not putio-tv-native-legacy.",
+      "description": "Routes the sideloaded Fire TV 3.x build to putio-android and checks the installed build before attributing the failure.",
       "max_score": 4
     },
     {

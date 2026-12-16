@@ -17,7 +17,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
    - App / browser / TV / device proof: [test harness](./references/test-harness.md)
    - `start_from` / played state: [played state](./references/played-state.md)
    - `putio` CLI harness: [CLI harness](./references/cli-harness.md)
-   - Notion (read via Notion MCP; edit only when asked, Frontend pages only): [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
+   - Notion MCP: confirm the put.io workspace and account before reading. If unavailable or denied, stop without switching accounts. Edit only Frontend pages when asked. [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
 
 ## Repositories
 
@@ -32,7 +32,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 - **Boundaries & design:** Parse external input at boundaries without unsafe casts; model bug-sensitive flows as exhaustive states; surface typed, localized expected errors while containing unexpected failures; keep effects in adapters and leaf components.
 - **Credentials:** Only official put.io websites take username, password, or current OTP; TOTP seeds stay in the secret provider. CLI, mobile, TV, extension, and harness clients use OAuth or device-link (codes/tokens only).
 - **Media URLs:** Authorize with the account download token (query param or `Authorization: Token`), never the API access token (File URL token contract in Notion).
-- **Analytics:** Add new events/values to the Notion analytics contract in the same task; never link or quote it in public repos.
+- **Analytics:** Record new events and values in Notion’s Analytics event contract before shipping, in the same task. Keep its links and quotes out of public repos.
 - **Ownership & review:** Never move backend-owned logic (such as playability) into a client. Treat a review finding as a defect only when it breaks the spec; quote the contract line before changing code.
 - **Delivery:** Merging/pushing to `main` is delivery (including triggered deploys). Ask first for manual deploy/publish, secret/provider changes, writes outside the forge, or force-pushes.
 - **PR bodies:** Outcome, real risks, unverified gaps, and one visual aid (screenshot, recording, Mermaid, table, or code sample). Omit test counts, command logs, and review history.

@@ -64,7 +64,7 @@ owner.
   `putdotio/putstack` on `main`; set `PUTIO_REPOS_JSON` to use a
   local file). On `workstation`, each is cloned at its canonical path and
   private entries are reachable. On `sandbox`, the platform clones the repos
-  (Capy: its project config), so the check is `git ls-remote` access only.
+  (Capy: its project config), so the check uses `git ls-remote` for private repos.
 - **Fonts:** GT America Standard (thin to black, with italics) and Berkeley Mono
   variable from `static.put.io`. `converge` verifies each download against its
   pinned sha256 and OpenType header, then installs to `~/Library/Fonts` or
@@ -73,14 +73,13 @@ owner.
   font tokens name one family, and Chromium finds the variable file only by that
   name. Files that the `putio-ios` and `putio-android`
   brand-font manifests also pin carry the same sha256.
-- **MCPs:** Paper, Notion, Sentry, Slack, Intercom, PostHog, and Mobbin on both
-  profiles,
-  each proven by one read-only call. Paper renders only Google Fonts and
-  installed fonts.
+- **MCPs:** Both profiles run [read-only probes](./catalog/mcps.json) on confirmed
+  put.io connections. Mark unavailable connections `missing`. Paper renders
+  only Google Fonts and installed fonts.
 - **Vault (`workstation`):** `oathtool` is available for provider-issued codes,
   an age identity exists at `~/.config/fnox/age.txt`
   (or `FNOX_AGE_KEY_FILE`), and `fnox -P <profile> --no-defaults check --all --strict` resolves
-  each profile in `putdotio/internal` without printing values.
+  the [verification profiles](./scripts/setup.ts) without printing values.
 
 Font binaries are licensed: they stay on the machine, outside every repository.
 
