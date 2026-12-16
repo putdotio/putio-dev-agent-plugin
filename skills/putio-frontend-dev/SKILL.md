@@ -9,7 +9,7 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
 
 ## Start
 
-1. Read `git ls-files '*AGENTS.md'`, `README.md`, and docs for the touched area; name the stack, verify command, delivery target, and proof surface.
+1. Read the nearest `AGENTS.md`, `README.md` and contributor guide. Identify the stack, local checks, proof and delivery target. Request access only for steps that need it.
 2. Open the matching reference or Notion page when needed:
    - UI / Paper / `DESIGN.md`: [design](./references/design.md)
    - CI / verify / release / secrets: [delivery](./references/delivery.md)
@@ -17,7 +17,6 @@ Target repo `AGENTS.md`, docs, and code precedent win over this skill.
    - App / browser / TV / device proof: [test harness](./references/test-harness.md)
    - `start_from` / played state: [played state](./references/played-state.md)
    - `putio` CLI harness: [CLI harness](./references/cli-harness.md)
-   - Machine setup: mise with `gh`, `jq`, `age`, and `fnox`; [repos.json](./repos.json) clones at their paths; font families `GT America` and `Berkeley Mono Variable` installed; put.io Paper, Notion, Sentry, Slack, Intercom, PostHog, and Mobbin MCPs
    - Notion (read via Notion MCP; edit only when asked, Frontend pages only): [Frontend hub](https://app.notion.com/p/dd26f70efbfb4eb0ba4dce43e3e12d01), [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228), [Engineering defaults](https://app.notion.com/p/3fdd546ba2f58118ae24c5b5de65cb26)
 
 ## Repositories
