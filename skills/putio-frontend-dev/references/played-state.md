@@ -5,21 +5,12 @@ Read before changing how a player saves `start_from` or marks a file played.
 Each player app implements this on its own. Run the scenarios below against
 the app you change, and name the ones you ran.
 
-## Rules
+## What to check
 
-- `start_from` 0 (or missing) means not started, 1 means played, and 2 or more
-  means started at that second (players never write positions below 5 s, so
-  saved positions are 5 or more).
-- "Mark as played after" (`played_threshold_percent`) is Any progress (0), 80,
-  90 (default) or 95.
-- The player's ended event writes 1. So does a session that ends at or past
-  the threshold.
-- Opening a file saved past the threshold writes 1 and starts at 0. Audio has
-  no duration in the API, so judge it once the player reports one.
-- Any progress keeps resume: every saved position shows as played, and only
-  the ended event writes 1. The two threshold rules above apply from 80 up.
-- Opening a played file starts at 0. The mark stays 1 until the rewatch passes
-  about 60 s.
+Use the [played-state spec](https://app.notion.com/p/429d546ba2f5811fa2fbe93f14fee380) for product behavior.
+Check the list mark, resume position and outgoing writes independently.
+A mark alone cannot prove where playback starts. Test audio again after
+the player reports its duration.
 
 ## Known differences
 
@@ -39,6 +30,8 @@ Writes are the `start_from` values the app sends.
 
 | Scenario                         | Setup                                | Steps                                                  | Expect                     |
 | -------------------------------- | ------------------------------------ | ------------------------------------------------------ | -------------------------- |
+| Short legacy position (web)      | threshold 0, `start_from` 3          | inspect row, open                                      | played mark, starts at 0   |
+| Custom threshold (web)           | threshold 50, `start_from` 160       | open                                                   | writes 1, starts at 0      |
 | Play to the end                  |                                      | play to 100 s, ended, close                            | writes 100, 1              |
 | Leave past the threshold         |                                      | play to 100 s, seek to 280 s, close                    | writes 100, 1              |
 | Open a played file               | `start_from` 1                       | play to 30 s, close                                    | starts at 0, no write      |

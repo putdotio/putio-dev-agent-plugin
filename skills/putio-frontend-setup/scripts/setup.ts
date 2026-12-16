@@ -577,6 +577,10 @@ export class Setup {
         this.row(item, "unprovisioned", "needs fnox and an age identity");
         continue;
       }
+      if (!have("oathtool")) {
+        this.row(item, "missing", "install oath-toolkit on macOS or oathtool on Debian");
+        continue;
+      }
       const failure = checkProfiles(config);
       if (failure) this.row(item, "unprovisioned", failure);
       else this.row(item, "ok");

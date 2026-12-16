@@ -8,10 +8,11 @@ fix the lower one.
 1. **[`@putdotio/design`](https://github.com/putdotio/putio-design)**: tokens,
    fonts, and icons that platforms share. A shared value it lacks is a
    putio-design change first; the platform takes it from the next release.
-2. **The repository's root `DESIGN.md`**: the platform's design contract. It
-   records decisions and owns platform-only values, such as the app's type
-   scale. Before adding a value to putio-design, check how sibling apps own
-   it.
+2. **The surface's design contract**: check the nearest agent guide. Native
+   apps usually keep `DESIGN.md` at the repository root. The web monorepo
+   uses the [web contract](https://github.com/putdotio/putio-design/blob/main/DESIGN.md)
+   for the app, website and Auth, and [its TV contract](https://github.com/putdotio/putio-web/blob/main/apps/tv/DESIGN.md)
+   for TV. Platform decisions and type scales belong in the applicable file.
 3. **The platform's Paper file**: boards and reference captures. A choice in
    Paper becomes binding when it lands in `DESIGN.md`.
 
@@ -35,7 +36,7 @@ fix the lower one.
 
 ## `DESIGN.md`
 
-- One per app repository, at the root, in the
+- Use the
   [design.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md):
   YAML front-matter tokens, then `##` sections in the spec's order. Product
   rules beyond the spec go in extra sections after them.
