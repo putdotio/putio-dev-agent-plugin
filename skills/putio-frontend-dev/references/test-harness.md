@@ -41,6 +41,9 @@ they carry plain names any listing can show.
 
 - Use a repository-configured test profile, never a developer's cookies,
   personal account, or ambient CLI auth. Public examples say `<test-profile>`.
+- If the profile is missing, use the [provisioning procedure](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228)
+  to import a pre-authorized test token. Recheck the selected profile before
+  any write. Stop if the approved credentials are missing or invalid.
 - Browser automation on the official login page may take the current one-time
   code from the secret provider for that process only.
 - Harnesses never exchange credentials, generate TOTP, or call a

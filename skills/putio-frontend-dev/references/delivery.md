@@ -16,9 +16,8 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 1. Build, verify, deploy, and smoke logic lives in repo commands. CI calls one
    repo-local `verify` from thin workflow YAML; keep an existing multi-lane
    task graph's lanes.
-2. End `verify` with the shared `actions/links` and `actions/scan` steps from
-   [putdotio/.github](https://github.com/putdotio/.github), pinned to a full
-   commit SHA with a version comment; its README owns the calling contract.
+2. Follow the [shared workflow contract](https://github.com/putdotio/.github)
+   for the final link and secret scans.
 3. Get `verify` passing locally before touching publish or deploy automation.
 
 ## Release
@@ -26,13 +25,9 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 - pnpm's `minimumReleaseAge` gate exempts trusted publishers by name under
   `minimumReleaseAgeExclude`: `@putdotio/*` and official vendor packages such
   as `@effect/tsgo`. Never pin a version there.
-- npm packages release through the shared `frontend-release-npm` workflow
-  with OIDC.
-- Secret-bearing jobs run on trusted refs, install fresh without caches, and
-  pin actions to full SHAs with an exact version comment.
-- Release writes use a `putio-ci` App token in the `release` Environment;
-  package releases set `deployment: false`.
-- Jobs that run project code never use `pull_request_target`.
+- Before release, check the trusted ref, identity and artifact handoff against
+  Delivery model. Stop if PR code could reach secrets or a privileged trigger.
+  Check the repository's live Environment restrictions before dispatch.
 - After a delivery change, run the artifact or app smoke check, or record the
   missing one as a repo gap.
 
@@ -40,13 +35,9 @@ Each repo's workflows and release config own its targets, triggers, and gates.
 
 - Default `verify` runs without secrets; secret-dependent flows get their own
   target (`live-test`, `deploy`, `release`).
-- Keep public repos free of secret-manager setup scripts and internal wiring;
-  inject maintainer dev/test secrets via
-  `fnox -c ~/projects/putdotio/putio-internal/fnox.toml -P <profile> exec -- <command>`.
-  Select `test` for account tests, `oauth` for auth development, `sdk` for SDK live tests or `roku` for Roku. Agents never run `op`.
-  Only write a gitignored `0600` `.env.local` when a tool or runtime cannot read
-  process environment variables, and remove it before removing a worktree.
-  `.gitignore` keeps `!.env.example` tracked.
+- Use Secrets management for profile selection and process injection.
+  Agents never run `op`. Only create a gitignored `0600` `.env.local` when
+  a tool cannot read the process environment. Remove it before cleanup.
 - Exceptions keep their own setup: native Xcode builds, repos that
   hold signing material, and repos whose `.env.example` carries plain device or
   runtime values.

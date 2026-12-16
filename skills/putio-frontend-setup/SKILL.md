@@ -77,7 +77,8 @@ owner.
   profiles,
   each proven by one read-only call. Paper renders only Google Fonts and
   installed fonts.
-- **Vault (`workstation`):** an age identity exists at `~/.config/fnox/age.txt`
+- **Vault (`workstation`):** `oathtool` is available for provider-issued codes,
+  an age identity exists at `~/.config/fnox/age.txt`
   (or `FNOX_AGE_KEY_FILE`), and `fnox -P <profile> --no-defaults check --all --strict` resolves
   each profile in `putdotio/internal` without printing values.
 

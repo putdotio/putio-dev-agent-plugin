@@ -12,22 +12,12 @@ Frontend / Delivery:
 
 Check live provider settings before claiming a security posture.
 
-## Mechanics
+## Before publishing
 
-- **Refs**: release from a verified `main` commit, a protected `v*` tag, or a
-  manual ref validated in a secretless job.
-- **Credentials**: load narrowly scoped publish or signing credentials from a
-  protected GitHub Environment or OIDC, only at that step. Prefer registry
-  trusted publishing. npm SDKs call
-  [putdotio/.github](https://github.com/putdotio/.github)'s
-  `frontend-release-npm` workflow, which owns Trusted Publishing.
-- **Triggers**: workflows that run repo code, install, build, test, package,
-  sign, or publish never use `pull_request_target`.
-- **Pins**: pin release, publish, upload, and signing actions to full commit
-  SHAs with an exact version comment so Renovate can update them.
-- **Installs**: credentialed jobs install fresh with the pinned toolchain and
-  frozen lockfile, sharing no dependency or generated-tree cache with pull
-  requests. Verify downloaded toolchains and archives before using them.
+- Apply Delivery model to refs, triggers, action pins and clean installs.
+  Stop if untrusted code can reach credentials or inject an artifact.
+- Use the registry's trusted publisher where available. For npm, preserve
+  the [shared workflow](https://github.com/putdotio/.github) identity.
 - **Order**: run the repo's full verification, inspect the packed package or
   built artifact, then load credentials and publish.
 - **Versions**: build versioned releases from the release tag, with manifest

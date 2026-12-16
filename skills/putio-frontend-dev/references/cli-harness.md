@@ -32,8 +32,9 @@ describes.
 1. Use the repo's test profile under the [auth rules](./test-harness.md#auth).
 2. Check the discovered auth status command, with JSON output, before
    touching the target surface.
-3. Without a usable OAuth session, run the discovered OAuth or device-link
-   login.
+3. If the test profile is missing, follow the auth rules above to import its
+   provisioned token. Request a device code only for a dedicated sign-in
+   journey, within the [shared budget](./test-harness.md#device-code-budget).
 
 ## Paging
 

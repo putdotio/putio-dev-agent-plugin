@@ -18,5 +18,5 @@ Target repo `AGENTS.md`, docs, and release policy win. Detail lives in Notion: [
 
 - Run canonical `verify` (plus dependents/installed-package/consumer proof when relevant; full gate when required or shared inputs change). Claim full verification only after running all affected unit, fixture, and live layers.
 - On TypeScript SDKs using Vitest `>=5.1`, iterate on unit tests with `vp test run --since-last-run`, keep live suites on explicit target commands, and finish with `verify`.
-- Live-test credentials come from `putdotio/internal` ([Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228)) via `fnox -c ~/projects/putdotio/putio-internal/fnox.toml -P sdk exec -- <cmd>`. Keep secret-manager scripts and `.env.local` out of SDK repos.
+- For live tests, use the SDK profile in [Secrets management](https://app.notion.com/p/3ded546ba2f581e19b74c6d119adb228). Validate the provisioned tokens before writing fixtures. Never sign in with a password, print a token or write a local credentials file.
 - Merging to `main` is delivery (including CI releases). Ask first for manual publish/release, coverage-threshold changes, or irreversible live writes.
