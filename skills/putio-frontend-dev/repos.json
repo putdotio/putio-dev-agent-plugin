@@ -24,6 +24,9 @@
     { "name": "putio-sync", "repo": "putdotio/putio-sync", "path": "~/projects/putdotio/putio-sync", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "sync", "cli", "go"] },
     { "name": "putio-sync-desktop", "repo": "putdotio/putio-sync-desktop", "path": "~/projects/putdotio/putio-sync-desktop", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "sync", "desktop", "electron", "typescript", "macos", "windows"] }
   ],
+  "libraries": [
+    { "name": "media3-ffmpeg-decoder", "repo": "putdotio/media3-ffmpeg-decoder", "path": "~/projects/putdotio/media3-ffmpeg-decoder", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": [] }
+  ],
   "extensions": [
     { "name": "putio-webextension", "repo": "putdotio/putio-webextension", "path": "~/projects/putdotio/putio-webextension", "owns": ["frontend"], "mode": "managed", "visibility": "public", "topics": ["putio", "frontend", "open-source", "browser-extension", "chrome-extension", "firefox-extension", "javascript"] },
     { "name": "putio-kodi", "repo": "putdotio/putio-kodi", "path": "~/projects/putdotio/putio-kodi", "owns": ["backend"], "mode": "managed", "visibility": "public" },
