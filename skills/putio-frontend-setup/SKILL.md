@@ -5,8 +5,8 @@ description: "put.io frontend machine setup: check or converge tools, repo clone
 
 # put.io frontend setup
 
-Brings a macOS or Linux machine to the put.io frontend layout. Repos pin Node,
-pnpm, and platform toolchains in their own mise config or version files.
+Use these profiles for a full macOS or Linux environment. For one repository,
+follow its contributor guide and pinned tool versions.
 
 ## Profiles
 
