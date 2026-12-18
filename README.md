@@ -42,8 +42,7 @@ claude plugin marketplace add putdotio/putstack
 claude plugin install putstack@putstack
 ```
 
-The marketplace serves `main`. If you installed `putio-dev@putio`, switch to
-`putstack@putstack` and remove the old installation to avoid duplicate skills.
+The marketplace serves `main`.
 
 Codex takes the same marketplace with `codex plugin marketplace add` and
 `codex plugin add`. The root `plugin.json` follows
