@@ -2,9 +2,6 @@
   "name": "@putdotio/putstack",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24.19.0"
-  },
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "lint:actions": "github-actionlint .github/workflows/*.yml",
