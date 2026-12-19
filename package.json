@@ -2,7 +2,7 @@
   "name": "@putdotio/putstack",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "lint:actions": "github-actionlint .github/workflows/*.yml",
     "markdown:check": "oxfmt --check \"**/*.md\"",
@@ -13,9 +13,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@uinaf/agent-plugin-stuff": "3.0.0",
+    "@uinaf/agent-plugin-stuff": "3.1.0",
     "github-actionlint": "1.7.12",
     "oxfmt": "0.83.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
